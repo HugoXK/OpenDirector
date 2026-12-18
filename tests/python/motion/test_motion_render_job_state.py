@@ -85,10 +85,14 @@ def test_worker_failure_always_reaches_a_terminal_state(monkeypatch):
     while time.monotonic() < deadline and mgr.get_status(job_id)["status"] == "running":
         time.sleep(0.02)
 
+    # The worker publishes the terminal state before its `finally` removes the
+    # temp directory, so wait for the cleanup to finish instead of racing it.
+    job = mgr._jobs[job_id]
+    job["doneEvent"].wait(3.0)
     status = mgr.get_status(job_id)
     assert status["status"] == "failed", status
     assert status["errorCode"], status
-    assert not Path(mgr._jobs[job_id]["tmpDir"]).exists(), "the temp directory outlived the job"
+    assert not Path(job["tmpDir"]).exists(), "the temp directory outlived the job"
 
 
 class _ThreadThatCannotStart:
