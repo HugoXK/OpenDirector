@@ -1,15 +1,3 @@
-"""Waiting for a Chrome slot must not spend the inspect budget.
-
-`inspect_web_motion_frames` shares three Chrome slots with MP4 exports. Its
-deadline used to start at function entry, so a busy slot burned the whole
-budget and the call answered `motion_inspect_timeout` without ever launching
-Chrome. The queue wait is now bounded on its own, and the work budget starts
-when the slot is granted.
-
-The clock is faked so both cases are deterministic: the slot is granted 2.9 s
-into a 3 s work budget and the page needs three readiness polls, or the slot is
-never granted at all.
-"""
 from __future__ import annotations
 
 import threading
@@ -30,14 +18,13 @@ _WEB = {
     "script": "",
 }
 
-_BUDGET_SECONDS = 1.0  # the implementation clamps the work budget to a 3 s floor
-_SLOT_WAIT_SECONDS = 2.9  # the slot frees up just before that budget ends
+_WORK_BUDGET_FLOOR_SECONDS = 3.0
+_BUDGET_SECONDS = _WORK_BUDGET_FLOOR_SECONDS - 2.0
+_SLOT_WAIT_SECONDS = _WORK_BUDGET_FLOOR_SECONDS - 0.1
 _POLLS_UNTIL_READY = 3
 
 
 class _Clock:
-    """A deterministic stand-in for the module clock."""
-
     def __init__(self, now: float = 1000.0) -> None:
         self.now = now
 
@@ -49,8 +36,6 @@ class _Clock:
 
 
 class _OccupiedSlots:
-    """Every Chrome slot is busy; one is granted only after a long wait."""
-
     def __init__(self, clock: _Clock) -> None:
         self._clock = clock
         self.granted = 0
@@ -66,8 +51,6 @@ class _OccupiedSlots:
 
 
 class _NeverFreeSlots:
-    """Exports hold every Chrome slot for longer than the queue wait."""
-
     def __init__(self, clock: _Clock) -> None:
         self._clock = clock
         self.attempts = 0
@@ -82,7 +65,7 @@ class _NeverFreeSlots:
 
 
 class _CaptureReached(Exception):
-    """Stops the inspect as soon as it reaches frame capture."""
+    pass
 
 
 class _FakeChrome:
@@ -177,7 +160,6 @@ class _ForbiddenChrome:
 
 
 def test_busy_slot_reaches_the_http_response(monkeypatch, tmp_path):
-    """The route must keep the busy code instead of collapsing it into a generic error."""
     monkeypatch.setattr(mwr, "_INSPECT_QUEUE_WAIT_SECONDS", 0.3)
     monkeypatch.setattr(mwr, "_CHROME_CONCURRENCY_SEMAPHORE", threading.BoundedSemaphore(0))
     monkeypatch.setattr(mwr, "find_chrome_binary", lambda: "/fake/chrome")

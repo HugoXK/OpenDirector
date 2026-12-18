@@ -46,8 +46,6 @@ _SAFE_EXACT_STATIC_PATHS = frozenset(
     }
 )
 _CHROME_CONCURRENCY_SEMAPHORE = threading.BoundedSemaphore(value=3)
-# Frame inspection shares those slots with MP4 exports, so it queues for a
-# bounded time of its own instead of spending its whole work budget on the wait.
 _INSPECT_QUEUE_WAIT_SECONDS = 10.0
 
 _MOTION_RENDER_ERROR_MESSAGES: dict[str, str] = {
@@ -3317,8 +3315,6 @@ def inspect_web_motion_frames(
     request_headers = {"X-OpenDirector-Request": "1", **(extra_headers or {})}
     start_mono = time.monotonic()
     work_budget = max(3.0, min(30.0, float(deadline_seconds)))
-    # Queueing for a Chrome slot is bounded on its own so a busy slot cannot
-    # spend the work budget, and the work budget starts once the slot is ours.
     queue_deadline = start_mono + _INSPECT_QUEUE_WAIT_SECONDS
     deadline = start_mono + work_budget
     sem_acquired = False
