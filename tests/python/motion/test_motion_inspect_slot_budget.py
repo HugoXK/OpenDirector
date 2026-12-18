@@ -12,6 +12,7 @@ never granted at all.
 """
 from __future__ import annotations
 
+import threading
 import time as real_time
 
 import pytest
@@ -158,11 +159,40 @@ def test_inspect_reports_a_busy_slot_without_starting_chrome(monkeypatch):
     assert slots.attempts > 1, "the queue wait must be bounded by a deadline, not by one attempt"
 
 
-def test_busy_code_survives_the_http_boundary():
-    """The route collapses unknown codes into motion_inspect_failed."""
-    from opendirector_api.localization import ENGLISH_BY_CODE
-    from opendirector_api.motion import _CHINESE_MOTION_ERROR_BY_CODE, _SAFE_MOTION_ERROR_CODES
+def _client(tmp_path):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from opendirector.application.motion.motion_generation import MotionGeneration
+    from opendirector.infrastructure.model_configs import ModelConfigs
+    from opendirector_api.motion import motion_routes
 
-    assert _SAFE_MOTION_ERROR_CODES.get("motion_inspect_busy") == "motion_inspect_busy"
-    assert _CHINESE_MOTION_ERROR_BY_CODE["motion_inspect_busy"]
-    assert ENGLISH_BY_CODE["motion_inspect_busy"]
+    app = FastAPI()
+    app.include_router(motion_routes(MotionGeneration(ModelConfigs(tmp_path), object())))
+    return TestClient(app)
+
+
+class _ForbiddenChrome:
+    def __init__(self, *args, **kwargs) -> None:
+        raise AssertionError("a queued inspect must not launch Chrome")
+
+
+def test_busy_slot_reaches_the_http_response(monkeypatch, tmp_path):
+    """The route must keep the busy code instead of collapsing it into a generic error."""
+    monkeypatch.setattr(mwr, "_INSPECT_QUEUE_WAIT_SECONDS", 0.3)
+    monkeypatch.setattr(mwr, "_CHROME_CONCURRENCY_SEMAPHORE", threading.BoundedSemaphore(0))
+    monkeypatch.setattr(mwr, "find_chrome_binary", lambda: "/fake/chrome")
+    monkeypatch.setattr(mwr, "_ChromePipeSession", _ForbiddenChrome)
+    client = _client(tmp_path)
+    body = {"web": _WEB, "width": 640, "height": 360, "fps": 30, "duration": 1.0}
+
+    english = client.post("/api/creation/motion/inspect-frames", json=body,
+                          headers={"Accept-Language": "en-US"})
+    chinese = client.post("/api/creation/motion/inspect-frames", json=body,
+                          headers={"Accept-Language": "zh-CN"})
+
+    for response in (english, chinese):
+        assert response.status_code == 200, response.text
+        assert response.json()["ok"] is False, response.json()
+        assert response.json()["errorCode"] == "motion_inspect_busy", response.json()
+    assert "browser" in english.json()["error"], english.json()
+    assert "浏览器" in chinese.json()["error"], chinese.json()
