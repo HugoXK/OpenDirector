@@ -1,0 +1,14 @@
+health: isolated=true root=/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opendirector-creation-base
+project.create: 200
+uploaded od-ui-asset.png
+blobs: [{"name":"0cc6251603d2619bedb8dae94971a300ad3926c14970e06a0fcfbda498b44707","size":1287,"sha256":"0cc6251603d2619bedb8dae94971a300ad3926c14970e06a0fcfbda498b44707"}]
+cards (healthy): [{"title":"od-ui-asset.png","hasImg":true,"naturalWidth":480,"placeholder":false}]
+screenshot: /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/receipts/ui/base-1-healthy.png
+damaged 0cc6251603d2619bedb8dae94971a300ad3926c14970e06a0fcfbda498b44707: 1287 -> 643 bytes
+cards (damaged): [{"title":"od-ui-asset.png","hasImg":true,"naturalWidth":480,"placeholder":false}]
+screenshot: /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/receipts/ui/base-2-damaged.png
+re-uploaded od-ui-asset.png
+blobs after the re-upload: [{"name":"0cc6251603d2619bedb8dae94971a300ad3926c14970e06a0fcfbda498b44707","size":643,"sha256":"3acc81f71d5bfa5c8b7d84ef2d0bba3a3222186507f66450c1b742a5efdb674f"}]
+cards (after the re-upload): [{"title":"od-ui-asset.png","hasImg":true,"naturalWidth":480,"placeholder":false},{"title":"od-ui-asset.png","hasImg":true,"naturalWidth":480,"placeholder":false}]
+screenshot: /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/receipts/ui/base-3-after-reupload.png
+content responses: ["200 library/items/b9eb22dd-a16f-4682-aa20-d1aab3ca8f8f/content","200 library/items/b9eb22dd-a16f-4682-aa20-d1aab3ca8f8f/content","200 library/items/b9eb22dd-a16f-4682-aa20-d1aab3ca8f8f/content","200 library/items/b9eb22dd-a16f-4682-aa20-d1aab3ca8f8f/content","200 library/items/a45e7d97-3b40-4886-8fe0-1dd195ecc597/content","200 library/items/b9eb22dd-a16f-4682-aa20-d1aab3ca8f8f/content","200 library/items/a45e7d97-3b40-4886-8fe0-1dd195ecc597/content","200 library/items/b9eb22dd-a16f-4682-aa20-d1aab3ca8f8f/content","200 library/items/a45e7d97-3b40-4886-8fe0-1dd195ecc597/content","200 library/items/b9eb22dd-a16f-4682-aa20-d1aab3ca8f8f/content","200 library/items/a45e7d97-3b40-4886-8fe0-1dd195ecc597/content"]
