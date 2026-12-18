@@ -91,3 +91,17 @@ def test_reupload_after_damage_serves_the_original_bytes(client, tmp_path):
     assert original.content == payload
     stored = [path.name for path in (tmp_path / '.opendirector' / 'library' / 'blobs').iterdir()]
     assert stored == [first['blob']], stored
+
+
+def test_damaged_blob_is_rejected_for_a_byte_range_request(client, tmp_path):
+    payload = png('purple')
+    item = upload(client, payload).json()
+    blob = tmp_path / '.opendirector' / 'library' / 'blobs' / item['blob']
+    blob.write_bytes(damaged(payload))
+
+    served = client.get(f"/api/library/items/{item['id']}/content",
+                        headers={'Range': 'bytes=0-32'})
+
+    assert served.status_code == 409, served.status_code
+    assert served.content != damaged(payload)[:33]
+    assert served.json()['code'] == 'library_blob_corrupt'
