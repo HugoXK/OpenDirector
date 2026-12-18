@@ -1,11 +1,3 @@
-"""Library blobs are content addressed, so their bytes must match their name.
-
-`put_blob` returns the digest as soon as a file with that name exists and
-`read_blob` returns whatever the file holds, so a damaged blob is served as
-library content and a later upload of the correct bytes is silently pointed at
-the damaged file. `SubjectLibrary` already verifies its copies; the asset path
-does not.
-"""
 from io import BytesIO
 
 from fastapi.testclient import TestClient
@@ -94,8 +86,6 @@ def test_reupload_after_damage_serves_the_original_bytes(client, tmp_path):
     served = client.get(f"/api/library/items/{second['id']}/content")
     assert served.status_code == 200, served.status_code
     assert served.content == payload
-    # The repair fixed the shared blob itself, so the first item is healthy again
-    # and the same bytes still occupy a single file.
     original = client.get(f"/api/library/items/{first['id']}/content")
     assert original.status_code == 200, original.text
     assert original.content == payload

@@ -30,7 +30,6 @@ INDEX = 'index.json'
 BLOBS = 'blobs'
 LOCK = 'library.lock'
 MAX_ITEMS = 100000
-# Blob names are content digests, so a damaged file must never be served or reused.
 BLOB_VERIFY_CHUNK_BYTES = 1024 * 1024
 
 MEDIA_BY_MIME_PREFIX = (('image/', 'image'), ('video/', 'video'), ('audio/', 'audio'))
@@ -115,7 +114,6 @@ class LibraryStore:
         return self.blob_path(sha).exists()
 
     def _holds(self, path: Path, sha: str, size: int | None = None) -> bool:
-        """True when the file on disk really stores the bytes named by `sha`."""
         try:
             if size is not None and path.stat().st_size != size:
                 return False
@@ -130,9 +128,6 @@ class LibraryStore:
     def put_blob(self, data: bytes) -> str:
         sha = digest(data)
         path = self.blob_path(sha)
-        # A file that already carries this name may still be damaged (a bad
-        # block, a truncated write, a placeholder left by a sync tool), so it is
-        # only reused when its bytes match; otherwise the payload repairs it.
         if path.exists() and self._holds(path, sha, len(data)):
             return sha
         fd, temporary = tempfile.mkstemp(prefix='.library-', suffix='.tmp', dir=self.blobs)
