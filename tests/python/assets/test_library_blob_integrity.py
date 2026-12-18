@@ -65,6 +65,22 @@ def test_damaged_blob_is_not_served_as_library_content(client, tmp_path):
 
     assert served.status_code == 409, served.status_code
     assert served.content != damaged(payload)
+    assert served.json()['code'] == 'library_blob_corrupt'
+
+    english = client.get(f"/api/library/items/{item['id']}/content",
+                         headers={'Accept-Language': 'en-US'})
+    assert english.status_code == 409, english.text
+    assert 'content hash' in english.json()['detail'], english.json()
+
+
+def test_healthy_blob_still_serves_its_bytes(client):
+    payload = png('olive')
+    item = upload(client, payload).json()
+
+    served = client.get(f"/api/library/items/{item['id']}/content")
+
+    assert served.status_code == 200, served.text
+    assert served.content == payload
 
 
 def test_reupload_after_damage_serves_the_original_bytes(client, tmp_path):
