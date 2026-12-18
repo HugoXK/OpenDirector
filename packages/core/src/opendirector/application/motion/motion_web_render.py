@@ -46,8 +46,6 @@ _SAFE_EXACT_STATIC_PATHS = frozenset(
     }
 )
 _CHROME_CONCURRENCY_SEMAPHORE = threading.BoundedSemaphore(value=3)
-# A job in one of these states is finished: clients stop polling it, `_prune_locked`
-# may reclaim it, and a late cancel must not rewrite it.
 _TERMINAL_JOB_STATUSES = frozenset({"done", "failed", "cancelled"})
 
 _MOTION_RENDER_ERROR_MESSAGES: dict[str, str] = {
@@ -2089,9 +2087,6 @@ class MotionWebRenderManager:
                         job["errorCode"] = err_code
                         job["updatedAt"] = time.monotonic()
             except BaseException:
-                # A hard stop (KeyboardInterrupt, SystemExit, ...) must not strand
-                # the job in `running`: record the terminal state first, then let
-                # the exception reach the thread's excepthook.
                 logger.exception("motion_web_render.interrupted")
                 with self._lock:
                     if job["status"] == "running":
@@ -2129,9 +2124,6 @@ class MotionWebRenderManager:
                         job["updatedAt"] = time.monotonic()
                         should_cleanup_tmp = True
                     elif job["status"] == "running":
-                        # The worker is gone without recording a terminal state,
-                        # so nothing else will ever move this job: close it here
-                        # instead of leaving a client polling forever.
                         job["status"] = "failed"
                         job["error"] = _MOTION_RENDER_ERROR_MESSAGES["motion_render_failed"]
                         job["errorCode"] = "motion_render_failed"
@@ -2144,7 +2136,6 @@ class MotionWebRenderManager:
                 done_event.set()
 
         def _drop_unstarted_job() -> None:
-            # The worker never runs, so its `finally` cannot clean up after it.
             with self._lock:
                 self._jobs.pop(job_id, None)
             self.remove_page(page_token)
@@ -2198,8 +2189,6 @@ class MotionWebRenderManager:
             if not job:
                 raise ProjectError("未找到对应的动效导出任务。", status=404, code="motion_render_not_found")
             if job.get("status") in _TERMINAL_JOB_STATUSES:
-                # The export already finished: cancelling it must not rewrite
-                # `done` into `cancelled` or drop the rendered file.
                 return self._status_locked(job)
             job["cancelled"] = True
             cancel_ev = job.get("cancelEvent")

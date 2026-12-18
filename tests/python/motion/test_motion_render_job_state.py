@@ -1,13 +1,3 @@
-"""A render job must always reach a terminal state, and cancel must not lie.
-
-The worker only caught `Exception`, so a `BaseException` left the job in
-`running` forever: the client polls without end, `_prune_locked` never reclaims
-the entry, and its temp directory keeps the staged media. A thread that cannot
-even start left the same `running` entry behind, because the worker's `finally`
-never runs. `cancel_job` had no terminal-state guard and no unknown-id answer,
-so cancelling a finished export rewrote its state and cancelling an id that
-never existed reported success.
-"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -33,8 +23,6 @@ _WEB = {
 
 
 class _InterruptingChrome:
-    """Chrome dies with a BaseException the worker used not to catch."""
-
     def __init__(self, *args, **kwargs) -> None:
         self.session_id = "fake-session"
         self.cancel_event = None
@@ -72,8 +60,6 @@ def _start(mgr):
 
 @pytest.mark.filterwarnings("ignore::pytest.PytestUnhandledThreadExceptionWarning")
 def test_worker_failure_always_reaches_a_terminal_state(monkeypatch):
-    # The worker records the terminal state and then lets the hard stop reach the
-    # thread's excepthook on purpose, so the injected KeyboardInterrupt is expected.
     monkeypatch.setattr(mwr, "find_chrome_binary", lambda: "/fake/chrome")
     monkeypatch.setattr(mwr, "find_ffmpeg_binary", lambda: "/fake/ffmpeg")
     monkeypatch.setattr(mwr, "_ChromePipeSession", _InterruptingChrome)
@@ -85,8 +71,6 @@ def test_worker_failure_always_reaches_a_terminal_state(monkeypatch):
     while time.monotonic() < deadline and mgr.get_status(job_id)["status"] == "running":
         time.sleep(0.02)
 
-    # The worker publishes the terminal state before its `finally` removes the
-    # temp directory, so wait for the cleanup to finish instead of racing it.
     job = mgr._jobs[job_id]
     job["doneEvent"].wait(3.0)
     status = mgr.get_status(job_id)
@@ -105,12 +89,10 @@ class _ThreadThatCannotStart:
 
 
 class _ThreadingWithoutThreads:
-    """`threading` with `Thread` replaced; everything else stays real."""
-
     def __init__(self, real) -> None:
         self._real = real
 
-    def Thread(self, *args, **kwargs):  # noqa: N802 - mirrors threading.Thread
+    def Thread(self, *args, **kwargs):  # noqa: N802
         return _ThreadThatCannotStart(*args, **kwargs)
 
     def __getattr__(self, name):
