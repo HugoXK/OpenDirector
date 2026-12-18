@@ -94,3 +94,10 @@ def test_reupload_after_damage_serves_the_original_bytes(client, tmp_path):
     served = client.get(f"/api/library/items/{second['id']}/content")
     assert served.status_code == 200, served.status_code
     assert served.content == payload
+    # The repair fixed the shared blob itself, so the first item is healthy again
+    # and the same bytes still occupy a single file.
+    original = client.get(f"/api/library/items/{first['id']}/content")
+    assert original.status_code == 200, original.text
+    assert original.content == payload
+    stored = [path.name for path in (tmp_path / '.opendirector' / 'library' / 'blobs').iterdir()]
+    assert stored == [first['blob']], stored
