@@ -1,14 +1,14 @@
 """Waiting for a Chrome slot must not spend the inspect budget.
 
-`inspect_web_motion_frames` shares three Chrome slots with MP4 exports and
-starts its deadline before it queues for one. When exports hold every slot the
-wait alone burns the whole budget, so the call answers `motion_inspect_timeout`
-without ever capturing a frame, and retrying while the exports still run fails
-the same way.
+`inspect_web_motion_frames` shares three Chrome slots with MP4 exports. Its
+deadline used to start at function entry, so a busy slot burned the whole
+budget and the call answered `motion_inspect_timeout` without ever launching
+Chrome. The queue wait is now bounded on its own, and the work budget starts
+when the slot is granted.
 
-The clock is faked so the case is deterministic: the slot is granted 2.9 s into
-a 3 s budget, and the page needs three readiness polls to expose
-`__OD_MOTION__.inspectFrame`.
+The clock is faked so both cases are deterministic: the slot is granted 2.9 s
+into a 3 s work budget and the page needs three readiness polls, or the slot is
+never granted at all.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ _WEB = {
     "script": "",
 }
 
-_BUDGET_SECONDS = 1.0  # the implementation clamps the budget to a 3 s floor
+_BUDGET_SECONDS = 1.0  # the implementation clamps the work budget to a 3 s floor
 _SLOT_WAIT_SECONDS = 2.9  # the slot frees up just before that budget ends
 _POLLS_UNTIL_READY = 3
 
@@ -62,6 +62,22 @@ class _OccupiedSlots:
 
     def release(self) -> None:
         self.released += 1
+
+
+class _NeverFreeSlots:
+    """Exports hold every Chrome slot for longer than the queue wait."""
+
+    def __init__(self, clock: _Clock) -> None:
+        self._clock = clock
+        self.attempts = 0
+
+    def acquire(self, timeout=None) -> bool:
+        self.attempts += 1
+        self._clock.now += 0.1
+        return False
+
+    def release(self) -> None:
+        return None
 
 
 class _CaptureReached(Exception):
@@ -105,17 +121,20 @@ class _FakeChrome:
         self.closed = True
 
 
+def _inspect_with(monkeypatch, slots, chrome):
+    monkeypatch.setattr(mwr, "time", slots._clock)
+    monkeypatch.setattr(mwr, "_CHROME_CONCURRENCY_SEMAPHORE", slots)
+    monkeypatch.setattr(mwr, "find_chrome_binary", lambda: "/fake/chrome")
+    monkeypatch.setattr(mwr, "_ChromePipeSession", lambda *args, **kwargs: chrome)
+    return mwr.inspect_web_motion_frames(web=_WEB, deadline_seconds=_BUDGET_SECONDS)
+
+
 def test_inspect_budget_survives_the_wait_for_a_chrome_slot(monkeypatch):
     clock = _Clock()
     slots = _OccupiedSlots(clock)
     chrome = _FakeChrome(clock)
 
-    monkeypatch.setattr(mwr, "time", clock)
-    monkeypatch.setattr(mwr, "_CHROME_CONCURRENCY_SEMAPHORE", slots)
-    monkeypatch.setattr(mwr, "find_chrome_binary", lambda: "/fake/chrome")
-    monkeypatch.setattr(mwr, "_ChromePipeSession", lambda *args, **kwargs: chrome)
-
-    result = mwr.inspect_web_motion_frames(web=_WEB, deadline_seconds=_BUDGET_SECONDS)
+    result = _inspect_with(monkeypatch, slots, chrome)
 
     assert chrome.started, result
     assert chrome.reached_capture, (
@@ -123,3 +142,27 @@ def test_inspect_budget_survives_the_wait_for_a_chrome_slot(monkeypatch):
         f"{result.get('errorCode')} {result.get('error')}"
     )
     assert result.get("errorCode") != "motion_inspect_timeout", result
+
+
+def test_inspect_reports_a_busy_slot_without_starting_chrome(monkeypatch):
+    clock = _Clock()
+    slots = _NeverFreeSlots(clock)
+    chrome = _FakeChrome(clock)
+
+    result = _inspect_with(monkeypatch, slots, chrome)
+
+    assert result.get("ok") is False, result
+    assert result.get("errorCode") == "motion_inspect_busy", result
+    assert chrome.started is False, "a queued inspect must not launch Chrome"
+    assert chrome.polls == 0
+    assert slots.attempts > 1, "the queue wait must be bounded by a deadline, not by one attempt"
+
+
+def test_busy_code_survives_the_http_boundary():
+    """The route collapses unknown codes into motion_inspect_failed."""
+    from opendirector_api.localization import ENGLISH_BY_CODE
+    from opendirector_api.motion import _CHINESE_MOTION_ERROR_BY_CODE, _SAFE_MOTION_ERROR_CODES
+
+    assert _SAFE_MOTION_ERROR_CODES.get("motion_inspect_busy") == "motion_inspect_busy"
+    assert _CHINESE_MOTION_ERROR_BY_CODE["motion_inspect_busy"]
+    assert ENGLISH_BY_CODE["motion_inspect_busy"]
