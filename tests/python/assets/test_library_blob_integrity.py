@@ -1,0 +1,80 @@
+"""Library blobs are content addressed, so their bytes must match their name.
+
+`put_blob` returns the digest as soon as a file with that name exists and
+`read_blob` returns whatever the file holds, so a damaged blob is served as
+library content and a later upload of the correct bytes is silently pointed at
+the damaged file. `SubjectLibrary` already verifies its copies; the asset path
+does not.
+"""
+from io import BytesIO
+
+from fastapi.testclient import TestClient
+from PIL import Image
+import pytest
+
+from opendirector.infrastructure.library_store import LibraryStore
+from opendirector.infrastructure.local_projects import LocalProjects
+from opendirector_api.main import create_app
+
+pytestmark = pytest.mark.cpu
+
+
+def png(color='green', size=(13, 7)):
+    buffer = BytesIO()
+    Image.new('RGB', size, color).save(buffer, format='PNG')
+    return buffer.getvalue()
+
+
+def damaged(payload: bytes) -> bytes:
+    return payload[: len(payload) // 2]
+
+
+@pytest.fixture
+def store(tmp_path):
+    return LocalProjects(tmp_path)
+
+
+@pytest.fixture
+def client(store):
+    return TestClient(create_app(store), headers={'X-OpenDirector-Request': '1'})
+
+
+def upload(client, data, name='frame.png'):
+    return client.post(f'/api/library/items/upload?name={name}', content=data,
+                       headers={'content-type': 'image/png'})
+
+
+def test_damaged_blob_is_repaired_by_the_next_upload(tmp_path):
+    payload = png('green')
+    blobs = LibraryStore(tmp_path)
+    sha = blobs.put_blob(payload)
+    blobs.blob_path(sha).write_bytes(damaged(payload))
+
+    blobs.put_blob(payload)
+
+    assert blobs.blob_path(sha).read_bytes() == payload
+
+
+def test_damaged_blob_is_not_served_as_library_content(client, tmp_path):
+    payload = png('teal')
+    item = upload(client, payload).json()
+    blob = tmp_path / '.opendirector' / 'library' / 'blobs' / item['blob']
+    blob.write_bytes(damaged(payload))
+
+    served = client.get(f"/api/library/items/{item['id']}/content")
+
+    assert served.status_code == 409, served.status_code
+    assert served.content != damaged(payload)
+
+
+def test_reupload_after_damage_serves_the_original_bytes(client, tmp_path):
+    payload = png('orange')
+    first = upload(client, payload, 'first.png').json()
+    blob = tmp_path / '.opendirector' / 'library' / 'blobs' / first['blob']
+    blob.write_bytes(damaged(payload))
+
+    second = upload(client, payload, 'second.png').json()
+
+    served = client.get(f"/api/library/items/{second['id']}/content")
+    assert served.status_code == 200, served.status_code
+    assert served.content == payload
