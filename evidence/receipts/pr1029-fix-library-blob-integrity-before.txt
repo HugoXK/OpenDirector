@@ -1,0 +1,19 @@
+# pr1029-fix-library-blob-integrity: the same walkthrough against the base versions of the touched files
+base: 5e5c5d2c46a623a475487cd6d70d7dae5960a988
+files: packages/core/src/opendirector/infrastructure/library_store.py apps/api/src/opendirector_api/localization.py
+/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/.venv-od/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+upload #1: {"id": "a3a0cf12-cb5d-4616-8df6-108f1d9ced24", "kind": "asset", "state": "active", "name": "first.png", "revision": 1, "createdAt": "2026-12-18T13:17:24Z", "trashedAt": null, "blob": "c29607411741ccfc6005c79d191274fd5759a52b01bf3d49afd9ba8379144f6e", "subject": null, "mediaKind": "image", "metadata": {"mimeType": "image/png", "size": 446, "width": null, "height": null, "durationSeconds": null}, "preview": null, "origin": {"type": "upload", "projectId": null, "nodeId": null, "assetId": null}}
+blob on disk: c29607411741ccfc6005c79d191274fd5759a52b01bf3d49afd9ba8379144f6e 446 bytes sha256 c29607411741ccfc6005c79d191274fd5759a52b01bf3d49afd9ba8379144f6e
+damaged blob: 223 bytes sha256 db7a3c895989e3dd599776b40f8658036a9f2a2cba6f54b138ef81253de5c67a
+Traceback (most recent call last):
+  File "/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/receipts/walkthrough-library.py", line 54, in <module>
+    json.dumps(response.json(), ensure_ascii=False))
+               ^^^^^^^^^^^^^^^
+  File "/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/.venv-od/lib/python3.12/site-packages/httpx/_models.py", line 832, in json
+    return jsonlib.loads(self.content, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/xuke/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/__init__.py", line 341, in loads
+    s = s.decode(detect_encoding(s), 'surrogatepass')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte

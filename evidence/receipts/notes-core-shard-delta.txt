@@ -1,0 +1,67 @@
+# receipt: core-shard delta between the base run and the PR-head runs
+worktrees: od-wt-base (5e5c5d2c46a623a475487cd6d70d7dae5960a988)
+           od-wt-1027 (deea9bfd8fd370c28742004d254490882d65ab31)
+           od-wt-1028 (df19e3d7e136c35690ce08e4643ccf822bf1153a)
+           od-wt-1029 (c2743c2789fb3da103b5502dec5ae346883e9687)
+date: 2026-12-18T13:27:55Z
+python: Python 3.12.13
+pytest: pytest 9.1.1
+node: v22.23.2
+
+Why this note exists
+Each PR-head core-shard receipt shows one failure the base receipt does not:
+  tests/python/desktop/test_installation.py::test_packaged_web_and_motion_render_routes_serve_upstream_threejs_license
+The test asserts on <repo_root>/node_modules/three/LICENSE. node_modules is installed in the
+base worktree only; the PR worktrees have none, so the assertion fails there before any
+project code runs. The runs below repeat the test on each PR head with node_modules linked
+from the base worktree (the link is removed again afterwards).
+
+== od-wt-1027: tests/python/desktop/test_installation.py::test_packaged_web_and_motion_render_routes_serve_upstream_threejs_license with node_modules linked from od-wt-base ==
+$ ln -sfn /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/od-wt-base/node_modules /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/od-wt-1027/node_modules
+$ pytest tests/python/desktop/test_installation.py::test_packaged_web_and_motion_render_routes_serve_upstream_threejs_license -q
+.                                                                        [100%]
+=============================== warnings summary ===============================
+tests/python/desktop/test_installation.py::test_packaged_web_and_motion_render_routes_serve_upstream_threejs_license
+  /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/.venv-od/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.73s
+node_modules link removed: yes
+
+== od-wt-1028: tests/python/desktop/test_installation.py::test_packaged_web_and_motion_render_routes_serve_upstream_threejs_license with node_modules linked from od-wt-base ==
+$ ln -sfn /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/od-wt-base/node_modules /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/od-wt-1028/node_modules
+$ pytest tests/python/desktop/test_installation.py::test_packaged_web_and_motion_render_routes_serve_upstream_threejs_license -q
+.                                                                        [100%]
+=============================== warnings summary ===============================
+tests/python/desktop/test_installation.py::test_packaged_web_and_motion_render_routes_serve_upstream_threejs_license
+  /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/.venv-od/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.64s
+node_modules link removed: yes
+
+== od-wt-1029: tests/python/desktop/test_installation.py::test_packaged_web_and_motion_render_routes_serve_upstream_threejs_license with node_modules linked from od-wt-base ==
+$ ln -sfn /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/od-wt-base/node_modules /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/od-wt-1029/node_modules
+$ pytest tests/python/desktop/test_installation.py::test_packaged_web_and_motion_render_routes_serve_upstream_threejs_license -q
+.                                                                        [100%]
+=============================== warnings summary ===============================
+tests/python/desktop/test_installation.py::test_packaged_web_and_motion_render_routes_serve_upstream_threejs_license
+  /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/.venv-od/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.63s
+node_modules link removed: yes
+
+== od-wt-1027: the one further failure of its shard run ==
+tests/python/providers/test_generation_errors.py::test_local_processing_failure_is_distinct_from_provider_failure
+Inside the shard run it failed once with ProjectError 409 session_expired
+(creation_projects._lease, lease expiry), which no code of this PR touches.
+$ pytest tests/python/providers/test_generation_errors.py::test_local_processing_failure_is_distinct_from_provider_failure -q   # three runs on this head
+1 passed in 0.21s
+1 passed in 0.45s
+1 passed in 0.26s
+$ pytest tests/python/providers/test_generation_errors.py::test_local_processing_failure_is_distinct_from_provider_failure -q   # one run on the base revision
+1 passed in 0.22s

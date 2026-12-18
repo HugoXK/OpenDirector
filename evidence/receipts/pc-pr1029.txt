@@ -1,0 +1,72 @@
+# receipt: pre-commit static gate (pr1029)
+worktree: /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/od-wt-1029
+head: c2743c2789fb3da103b5502dec5ae346883e9687
+from-ref: 5e5c5d2c46a623a475487cd6d70d7dae5960a988
+date: 2026-12-18T13:17:11Z
+pre-commit: pre-commit 4.7.0
+changed files:
+  apps/api/src/opendirector_api/localization.py
+  packages/core/src/opendirector/infrastructure/library_store.py
+  tests/python/assets/test_library_blob_integrity.py
+
+== python -m pre_commit run --from-ref 5e5c5d2c46a623a475487cd6d70d7dae5960a988 --to-ref HEAD (attempt 1, GOPROXY=https://proxy.golang.org,direct) ==
+check yaml...........................................(no files to check)Skipped
+- hook id: check-yaml
+check json...........................................(no files to check)Skipped
+- hook id: check-json
+check toml...........................................(no files to check)Skipped
+- hook id: check-toml
+check python ast.........................................................Passed
+- hook id: check-ast
+- duration: 0.04s
+check for merge conflicts................................................Passed
+- hook id: check-merge-conflict
+- duration: 0.05s
+debug statements (python)................................................Passed
+- hook id: debug-statements
+- duration: 0.04s
+fix end of files.........................................................Passed
+- hook id: end-of-file-fixer
+- duration: 0.03s
+mixed line ending........................................................Passed
+- hook id: mixed-line-ending
+- duration: 0.03s
+trim trailing whitespace.................................................Passed
+- hook id: trailing-whitespace
+- duration: 0.03s
+Lint GitHub Actions workflow files...................(no files to check)Skipped
+- hook id: actionlint
+exit: 0
+
+== SKIP=actionlint python -m pre_commit run --from-ref 5e5c5d2c46a623a475487cd6d70d7dae5960a988 --to-ref HEAD --verbose ==
+actionlint only matches ^\.github/workflows/.*\.ya?ml$; the changed files above contain none.
+check yaml...........................................(no files to check)Skipped
+- hook id: check-yaml
+check json...........................................(no files to check)Skipped
+- hook id: check-json
+check toml...........................................(no files to check)Skipped
+- hook id: check-toml
+check python ast.........................................................Passed
+- hook id: check-ast
+- duration: 0.04s
+check for merge conflicts................................................Passed
+- hook id: check-merge-conflict
+- duration: 0.04s
+debug statements (python)................................................Passed
+- hook id: debug-statements
+- duration: 0.04s
+fix end of files.........................................................Passed
+- hook id: end-of-file-fixer
+- duration: 0.03s
+mixed line ending........................................................Passed
+- hook id: mixed-line-ending
+- duration: 0.03s
+trim trailing whitespace.................................................Passed
+- hook id: trailing-whitespace
+- duration: 0.03s
+Lint GitHub Actions workflow files......................................Skipped
+- hook id: actionlint
+exit: 0
+
+== git status --short after the runs ==
+(end of status)

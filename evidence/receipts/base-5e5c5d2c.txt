@@ -1,0 +1,613 @@
+# receipt: base-5e5c5d2c
+worktree: /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/od-wt-base
+head: 5e5c5d2c46a623a475487cd6d70d7dae5960a988
+base (merge-base with upstream/main): 5e5c5d2c46a623a475487cd6d70d7dae5960a988
+date: 2026-12-18T10:46:01Z
+python: Python 3.12.13
+pytest: pytest 9.1.1
+node: v22.23.2
+uname: Darwin 24.6.0 arm64
+chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+ffmpeg: /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/.venv-od/lib/python3.12/site-packages/imageio_ffmpeg/binaries/ffmpeg-macos-aarch64-v9.0 (ffmpeg version 9.0 Copyright (c) 2000-2026 the FFmpeg developers)
+ffprobe: /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/od-bin/ffprobe (ffprobe version 4.4-tessus  https://evermeet.cx/ffmpeg/  Copyright (c) 2007-2021 the FFmpeg developers)
+
+== lint-imports (CI core shard) ==
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 274 files, 1193 dependencies.
+--------------------------------------
+
+Application does not depend on infrastructure KEPT
+Infrastructure does not depend on application KEPT
+Ports stay inside the boundary KEPT
+Domain stays inside the boundary KEPT
+
+Contracts: 4 kept, 0 broken.
+
+== python scripts/generate_contracts.py --check (CI core shard) ==
+Creation contracts verified
+
+== layer audit: pytest tests --collect-only -q -m cpu + check_test_layers --check-shards ==
+tests/python/timeline/test_timeline_source_connections.py::test_mixed_unique_source_and_external_asset_only_binds_the_unique_node
+tests/python/timeline/test_timeline_source_connections.py::test_explicit_input_connections_keep_ids_and_are_not_replaced
+tests/python/timeline/test_timeline_source_connections.py::test_save_binds_only_newly_added_clips
+tests/python/timeline/test_timeline_source_connections.py::test_hidden_only_source_is_not_bound
+tests/python/timeline/test_timeline_source_connections.py::test_same_batch_can_show_unique_source_after_editor_create
+tests/test_assistant_queued_context.py::test_a_single_turn_sees_only_its_own_message
+tests/test_assistant_queued_context.py::test_a_queued_message_does_not_see_the_placeholder_of_the_running_turn
+tests/test_assistant_queued_context.py::test_three_turns_each_see_only_completed_history_and_themselves
+tests/test_assistant_queued_context.py::test_later_queued_messages_never_leak_into_earlier_turns
+tests/test_assistant_queued_context.py::test_a_message_queued_while_a_turn_runs_does_not_change_its_context
+tests/test_assistant_queued_context.py::test_a_direct_turn_after_a_finished_chain_inherits_every_reply
+tests/test_assistant_queued_context.py::test_an_empty_queue_runs_nothing_extra
+tests/test_assistant_queued_context.py::test_a_turn_submitted_after_stop_treats_the_stopped_reply_as_history
+tests/test_assistant_queued_context.py::test_a_stopped_reply_with_no_text_is_an_empty_reply_not_a_placeholder
+tests/test_assistant_queued_context.py::test_a_runtime_error_stops_the_chain_and_the_next_turn_keeps_the_boundary
+tests/test_assistant_queued_context.py::test_turn_references_follow_the_same_boundary_as_the_messages
+tests/test_assistant_queued_context.py::test_a_revised_turn_with_a_queued_follow_up_keeps_both_boundaries
+
+=============================== warnings summary ===============================
+../.venv-od/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/.venv-od/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6157 tests collected in 1.83s
+{"tests": 6157, "layers": {"ready": 6000, "merge": 135, "nightly": 22}, "unmarked": 5625, "capabilities": 19, "representative_cases": 158, "representative_outcomes": {"not_run": 158}, "browser_gate": 1, "shards": {"core": 145, "agent-cli": 38, "media": 38}}
+
+== core shard: pytest -q -ra -m cpu --durations=50 (CI file list) ==
+shard files: 145
+............................................................ssssssssssss [  1%]
+ssssss.s............................ssssssssssssssssssssssssssssssssssss [  3%]
+sssssssssssssssssssss................................................... [  5%]
+.........s....s..ss..................................................... [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+..................................s..........................s.......... [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+......ss................................................................ [ 51%]
+........................................................................ [ 53%]
+..sssssssssssssss............................sFFF....................... [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+...............................................................F.F...... [ 96%]
+........................................................................ [ 98%]
+.................................................................        [100%]
+=================================== FAILURES ===================================
+__ test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock[2] __
+
+tmp_path = PosixPath('/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/pytest-of-xuke/pytest-724/test_cli_exit_and_abrupt_paren0')
+stop_signal = <Signals.SIGINT: 2>
+
+    @pytest.mark.skipif(os.name != 'posix', reason='POSIX CLI lifecycle and signal propagation')
+    @pytest.mark.parametrize('stop_signal', [signal.SIGINT, signal.SIGTERM, signal.SIGKILL] if os.name == 'posix' else [])
+    def test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock(tmp_path, stop_signal):
+        listener, port = bound_port()
+        listener.close()
+        runtime = tmp_path / 'inference'
+        env = {**os.environ, 'OPENDIRECTOR_ROOT': str(tmp_path / 'data'),
+               'OPENDIRECTOR_LOCAL_MODELS_ROOT': str(runtime),
+               'OPENDIRECTOR_LOCAL_H3_ROOT': str(tmp_path / 'h3')}
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        api_pid = None
+        sentinel = subprocess.Popen([sys.executable, '-c', 'import time;time.sleep(60)'], start_new_session=True)
+        with (tmp_path / 'cli.log').open('w+') as log:
+            process = subprocess.Popen([sys.executable, '-m', 'opendirector.cli', 'serve', '--port', str(port)],
+                                       env=env, stdout=log, stderr=log, start_new_session=True)
+            try:
+                deadline = time.monotonic() + 15
+                while time.monotonic() < deadline:
+>                   assert process.poll() is None
+E                   AssertionError: assert 1 is None
+E                    +  where 1 = poll()
+E                    +    where poll = <Popen: returncode: 1 args: ['/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_...>.poll
+
+tests/python/desktop/test_launcher.py:176: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{
+  "error": "Web resources missing; reinstall with pip install -e . or pip install --force-reinstall opendirector. / 缺少前端产物，请重新安装。"
+}
+
+_ test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock[15] __
+
+tmp_path = PosixPath('/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/pytest-of-xuke/pytest-724/test_cli_exit_and_abrupt_paren1')
+stop_signal = <Signals.SIGTERM: 15>
+
+    @pytest.mark.skipif(os.name != 'posix', reason='POSIX CLI lifecycle and signal propagation')
+    @pytest.mark.parametrize('stop_signal', [signal.SIGINT, signal.SIGTERM, signal.SIGKILL] if os.name == 'posix' else [])
+    def test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock(tmp_path, stop_signal):
+        listener, port = bound_port()
+        listener.close()
+        runtime = tmp_path / 'inference'
+        env = {**os.environ, 'OPENDIRECTOR_ROOT': str(tmp_path / 'data'),
+               'OPENDIRECTOR_LOCAL_MODELS_ROOT': str(runtime),
+               'OPENDIRECTOR_LOCAL_H3_ROOT': str(tmp_path / 'h3')}
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        api_pid = None
+        sentinel = subprocess.Popen([sys.executable, '-c', 'import time;time.sleep(60)'], start_new_session=True)
+        with (tmp_path / 'cli.log').open('w+') as log:
+            process = subprocess.Popen([sys.executable, '-m', 'opendirector.cli', 'serve', '--port', str(port)],
+                                       env=env, stdout=log, stderr=log, start_new_session=True)
+            try:
+                deadline = time.monotonic() + 15
+                while time.monotonic() < deadline:
+>                   assert process.poll() is None
+E                   AssertionError: assert 1 is None
+E                    +  where 1 = poll()
+E                    +    where poll = <Popen: returncode: 1 args: ['/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_...>.poll
+
+tests/python/desktop/test_launcher.py:176: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{
+  "error": "Web resources missing; reinstall with pip install -e . or pip install --force-reinstall opendirector. / 缺少前端产物，请重新安装。"
+}
+
+__ test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock[9] __
+
+tmp_path = PosixPath('/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/pytest-of-xuke/pytest-724/test_cli_exit_and_abrupt_paren2')
+stop_signal = <Signals.SIGKILL: 9>
+
+    @pytest.mark.skipif(os.name != 'posix', reason='POSIX CLI lifecycle and signal propagation')
+    @pytest.mark.parametrize('stop_signal', [signal.SIGINT, signal.SIGTERM, signal.SIGKILL] if os.name == 'posix' else [])
+    def test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock(tmp_path, stop_signal):
+        listener, port = bound_port()
+        listener.close()
+        runtime = tmp_path / 'inference'
+        env = {**os.environ, 'OPENDIRECTOR_ROOT': str(tmp_path / 'data'),
+               'OPENDIRECTOR_LOCAL_MODELS_ROOT': str(runtime),
+               'OPENDIRECTOR_LOCAL_H3_ROOT': str(tmp_path / 'h3')}
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        api_pid = None
+        sentinel = subprocess.Popen([sys.executable, '-c', 'import time;time.sleep(60)'], start_new_session=True)
+        with (tmp_path / 'cli.log').open('w+') as log:
+            process = subprocess.Popen([sys.executable, '-m', 'opendirector.cli', 'serve', '--port', str(port)],
+                                       env=env, stdout=log, stderr=log, start_new_session=True)
+            try:
+                deadline = time.monotonic() + 15
+                while time.monotonic() < deadline:
+>                   assert process.poll() is None
+E                   AssertionError: assert 1 is None
+E                    +  where 1 = poll()
+E                    +    where poll = <Popen: returncode: 1 args: ['/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_...>.poll
+
+tests/python/desktop/test_launcher.py:176: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{
+  "error": "Web resources missing; reinstall with pip install -e . or pip install --force-reinstall opendirector. / 缺少前端产物，请重新安装。"
+}
+
+__________ test_h3_guide_upload_preserves_reversed_source_frame_order __________
+
+self = <opendirector.integrations.vllm_omni.VllmOmniGeneration object at 0x10bf21b20>
+config = {'protocol': 'vllm_omni', 'kind': 'video', 'url': 'http://gpu-box:8000/v1', 'modelId': 'MiniMaxAI/MiniMax-H3', ...}
+task = {'projectId': 'project', 'videoMode': 'reference', 'parameters': {'duration': 5}, 'h3Guide': {'assetId': 'upstream', 'frames': (21, 0)}}
+prepared = {'prompt': '画面', 'images': [], 'audios': [], 'continueFrom': None, ...}
+
+    def form(self, config, task, prepared):
+        mode = task.get('videoMode', 'first_frame')
+        if (prepared.get('rules') or {}).get('profile') == 'fasth3-omni':
+            values, extra = fasth3_generation_fields(task['parameters'])
+        else:
+            values, extra = generation_fields(task['parameters'], mode, has_images=bool(prepared['images']),
+                                             has_audio=bool(prepared['audios']), continue_size=prepared['continueSize'])
+        fields = {'model': config['modelId'], 'prompt': prepared['prompt'],
+                  **{key: str(value) for key, value in values.items()}}
+        files = []
+        if mode == 'continuation':
+            extra['continue_from'] = prepared['continueFrom']
+        elif mode != 'reference' and prepared['images']:
+            files.append(('input_reference', _upload(prepared['images'][0], 'first_frame')))
+            prepared = {**prepared, 'images': []}
+        files.extend(('input_references', _upload(image, f'image_{index}')) for index, image in enumerate(prepared['images'], 1))
+        files.extend(('input_references', _upload(audio, f'audio_{index}')) for index, audio in enumerate(prepared['audios'], 1))
+        files.extend(('input_references', _upload(video, f'video_{index}')) for index, video in enumerate(prepared.get('videos', ()), 1))
+        if guide := task.get('h3Guide'):
+            if prepared.get('guides'):
+                raise mixed_h3_guide_error()
+            try:
+                (data, _, _), = references(self.store, task['projectId'], [guide['assetId']])
+>               images = extract_video_frames(data, guide['frames'])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+packages/core/src/opendirector/integrations/vllm_omni.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/core/src/opendirector/media/processing.py:279: in extract_video_frames
+    _run(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(source), '-map', '0:v:0',
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+arguments = ['ffmpeg', '-nostdin', '-v', 'error', '-i', '/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opendirector-d0i57uvy/source.mp4', ...]
+timeout = 90
+
+    def _run(arguments, *, timeout=900):
+        completed = _process(arguments, timeout=timeout)
+        if completed.returncode != 0:
+            detail = completed.stderr.decode(errors='replace').strip().splitlines()[-1:] or ['']
+>           raise _failed(detail[0])
+E           opendirector.domain.projects.ProjectError: 本地媒体处理失败：Error splitting the argument list: Option not found
+
+packages/core/src/opendirector/media/processing.py:133: ProjectError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/pytest-of-xuke/pytest-724/test_h3_guide_upload_preserves0')
+
+    @pytest.mark.skipif(not shutil.which('ffmpeg'), reason='media fixtures require ffmpeg')
+    def test_h3_guide_upload_preserves_reversed_source_frame_order(tmp_path):
+        clip = tmp_path / 'raw.mp4'
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=64x48:r=24',
+                        '-frames:v', '24', '-pix_fmt', 'yuv420p', str(clip)], check=True)
+        raw = clip.read_bytes()
+    
+        class Store:
+            def asset(self, owner, asset_id):
+                assert (owner, asset_id) == ('project', 'upstream')
+                return raw, {'id': asset_id, 'name': 'raw.mp4', 'type': 'video/mp4'}
+    
+        task = {'projectId': 'project', 'videoMode': 'reference', 'parameters': {'duration': 5},
+                'h3Guide': {'assetId': 'upstream', 'frames': (21, 0)}}
+        adapter = VllmOmniGeneration(Store())
+        inputs = {**prepared(), 'videos': [data_uri(raw, 'video/mp4')]}
+>       fields, files = adapter.form(H3, task, inputs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/python/providers/test_vllm_omni_h3.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <opendirector.integrations.vllm_omni.VllmOmniGeneration object at 0x10bf21b20>
+config = {'protocol': 'vllm_omni', 'kind': 'video', 'url': 'http://gpu-box:8000/v1', 'modelId': 'MiniMaxAI/MiniMax-H3', ...}
+task = {'projectId': 'project', 'videoMode': 'reference', 'parameters': {'duration': 5}, 'h3Guide': {'assetId': 'upstream', 'frames': (21, 0)}}
+prepared = {'prompt': '画面', 'images': [], 'audios': [], 'continueFrom': None, ...}
+
+    def form(self, config, task, prepared):
+        mode = task.get('videoMode', 'first_frame')
+        if (prepared.get('rules') or {}).get('profile') == 'fasth3-omni':
+            values, extra = fasth3_generation_fields(task['parameters'])
+        else:
+            values, extra = generation_fields(task['parameters'], mode, has_images=bool(prepared['images']),
+                                             has_audio=bool(prepared['audios']), continue_size=prepared['continueSize'])
+        fields = {'model': config['modelId'], 'prompt': prepared['prompt'],
+                  **{key: str(value) for key, value in values.items()}}
+        files = []
+        if mode == 'continuation':
+            extra['continue_from'] = prepared['continueFrom']
+        elif mode != 'reference' and prepared['images']:
+            files.append(('input_reference', _upload(prepared['images'][0], 'first_frame')))
+            prepared = {**prepared, 'images': []}
+        files.extend(('input_references', _upload(image, f'image_{index}')) for index, image in enumerate(prepared['images'], 1))
+        files.extend(('input_references', _upload(audio, f'audio_{index}')) for index, audio in enumerate(prepared['audios'], 1))
+        files.extend(('input_references', _upload(video, f'video_{index}')) for index, video in enumerate(prepared.get('videos', ()), 1))
+        if guide := task.get('h3Guide'):
+            if prepared.get('guides'):
+                raise mixed_h3_guide_error()
+            try:
+                (data, _, _), = references(self.store, task['projectId'], [guide['assetId']])
+                images = extract_video_frames(data, guide['frames'])
+            except ProjectError as error:
+>               raise GenerationError(GenerationFailure(category='reference', stage='prepare',
+                    message=str(error)[:500], suggestion='请检查上游视频和帧号后重试。'), error.status) from error
+E               opendirector.domain.generation.GenerationError: 本地媒体处理失败：Error splitting the argument list: Option not found 请检查上游视频和帧号后重试。 不会自动重新提交。
+
+packages/core/src/opendirector/integrations/vllm_omni.py:171: GenerationError
+___ test_fasth3_guided_job_uses_native_multipart_only_with_deployment_opt_in ___
+
+self = <opendirector.integrations.vllm_omni.VllmOmniGeneration object at 0x13aa62750>
+config = {'protocol': 'vllm_omni', 'kind': 'video', 'url': 'http://gpu-box:8000/v1', 'modelId': 'FastH3-Omni', ...}
+task = {'projectId': 'project', 'kind': 'video', 'videoMode': 'reference', 'referenceIds': ['source'], ...}
+prepared = {'prompt': 'Replace the subject.\nsource 768P 0.25-4.29：<Video 1>', 'images': [], 'imageRoles': [], 'audios': [], ...}
+
+    def form(self, config, task, prepared):
+        mode = task.get('videoMode', 'first_frame')
+        if (prepared.get('rules') or {}).get('profile') == 'fasth3-omni':
+            values, extra = fasth3_generation_fields(task['parameters'])
+        else:
+            values, extra = generation_fields(task['parameters'], mode, has_images=bool(prepared['images']),
+                                             has_audio=bool(prepared['audios']), continue_size=prepared['continueSize'])
+        fields = {'model': config['modelId'], 'prompt': prepared['prompt'],
+                  **{key: str(value) for key, value in values.items()}}
+        files = []
+        if mode == 'continuation':
+            extra['continue_from'] = prepared['continueFrom']
+        elif mode != 'reference' and prepared['images']:
+            files.append(('input_reference', _upload(prepared['images'][0], 'first_frame')))
+            prepared = {**prepared, 'images': []}
+        files.extend(('input_references', _upload(image, f'image_{index}')) for index, image in enumerate(prepared['images'], 1))
+        files.extend(('input_references', _upload(audio, f'audio_{index}')) for index, audio in enumerate(prepared['audios'], 1))
+        files.extend(('input_references', _upload(video, f'video_{index}')) for index, video in enumerate(prepared.get('videos', ()), 1))
+        if guide := task.get('h3Guide'):
+            if prepared.get('guides'):
+                raise mixed_h3_guide_error()
+            try:
+                (data, _, _), = references(self.store, task['projectId'], [guide['assetId']])
+>               images = extract_video_frames(data, guide['frames'])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+packages/core/src/opendirector/integrations/vllm_omni.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+packages/core/src/opendirector/media/processing.py:279: in extract_video_frames
+    _run(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(source), '-map', '0:v:0',
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+arguments = ['ffmpeg', '-nostdin', '-v', 'error', '-i', '/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opendirector-yi3h1erd/source.mp4', ...]
+timeout = 90
+
+    def _run(arguments, *, timeout=900):
+        completed = _process(arguments, timeout=timeout)
+        if completed.returncode != 0:
+            detail = completed.stderr.decode(errors='replace').strip().splitlines()[-1:] or ['']
+>           raise _failed(detail[0])
+E           opendirector.domain.projects.ProjectError: 本地媒体处理失败：Error splitting the argument list: Option not found
+
+packages/core/src/opendirector/media/processing.py:133: ProjectError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/pytest-of-xuke/pytest-724/test_fasth3_guided_job_uses_na0')
+
+    @pytest.mark.skipif(not shutil.which('ffmpeg'), reason='media fixtures require ffmpeg')
+    def test_fasth3_guided_job_uses_native_multipart_only_with_deployment_opt_in(tmp_path):
+        clip = tmp_path / 'sample.mp4'
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=64x48:r=24',
+                        '-frames:v', '24', '-pix_fmt', 'yuv420p', str(clip)], check=True)
+        raw = clip.read_bytes()
+    
+        class Store:
+            def asset(self, owner, asset_id):
+                assert owner == 'project' and asset_id in {'upstream', 'source'}
+                return raw, {'id': asset_id, 'name': f'{asset_id} 768P 0.25-4.29', 'type': 'video/mp4',
+                             'fingerprint': '', 'durationMs': 1000}
+    
+        server = FakeOmni(raw)
+        providers = GenerationProviders(Store(), transport=httpx.MockTransport(server), poll_interval=0)
+        fast = {**H3, 'modelId': 'FastH3-Omni'}
+        config = {**fast, 'videoCapabilities': {**input_rules(fast)['videoCapabilities'], 'timelineGuides': True}}
+        task = {'projectId': 'project', 'kind': 'video', 'videoMode': 'reference', 'referenceIds': ['source'],
+                'prompt': 'Replace the subject.', 'parameters': {'duration': 5, 'num_frames': 124, 'seed': 812},
+                'h3Guide': {'assetId': 'upstream', 'frames': (21, 0)}}
+        accepted = []
+    
+        async def submitted(external_id):
+            accepted.append(external_id)
+    
+        with pytest.raises(ProjectError) as failure:
+            asyncio.run(providers.generate(fast, task, submitted))
+        assert failure.value.code == 'h3_timeline_guides_unsupported'
+        assert not server.posts
+        anchor = {key: value for key, value in task.items() if key != 'h3Guide'}
+        assert asyncio.run(providers.generate(fast, anchor, submitted)) == ('mp4', raw)
+        anchor_fields, anchor_files = server.posts.pop()
+        assert 'timeline_guides' not in anchor_fields
+        assert anchor_files == [('input_references', 'video_1.mp4', 'video/mp4')]
+        accepted.clear()
+>       assert asyncio.run(providers.generate(config, task, submitted)) == ('mp4', raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/python/providers/test_vllm_omni_h3.py:401: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/xuke/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/Users/xuke/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/xuke/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+packages/core/src/opendirector/integrations/providers.py:220: in generate
+    return await adapter.generate(config, task, submitted, result_ready=result_ready, recovery_cache=recovery_cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/core/src/opendirector/integrations/vllm_omni.py:197: in generate
+    fields, files = await blocking(self.form, config, task, prepared)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/core/src/opendirector/media/async_work.py:8: in blocking
+    return await asyncio.shield(pending)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/xuke/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/xuke/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <opendirector.integrations.vllm_omni.VllmOmniGeneration object at 0x13aa62750>
+config = {'protocol': 'vllm_omni', 'kind': 'video', 'url': 'http://gpu-box:8000/v1', 'modelId': 'FastH3-Omni', ...}
+task = {'projectId': 'project', 'kind': 'video', 'videoMode': 'reference', 'referenceIds': ['source'], ...}
+prepared = {'prompt': 'Replace the subject.\nsource 768P 0.25-4.29：<Video 1>', 'images': [], 'imageRoles': [], 'audios': [], ...}
+
+    def form(self, config, task, prepared):
+        mode = task.get('videoMode', 'first_frame')
+        if (prepared.get('rules') or {}).get('profile') == 'fasth3-omni':
+            values, extra = fasth3_generation_fields(task['parameters'])
+        else:
+            values, extra = generation_fields(task['parameters'], mode, has_images=bool(prepared['images']),
+                                             has_audio=bool(prepared['audios']), continue_size=prepared['continueSize'])
+        fields = {'model': config['modelId'], 'prompt': prepared['prompt'],
+                  **{key: str(value) for key, value in values.items()}}
+        files = []
+        if mode == 'continuation':
+            extra['continue_from'] = prepared['continueFrom']
+        elif mode != 'reference' and prepared['images']:
+            files.append(('input_reference', _upload(prepared['images'][0], 'first_frame')))
+            prepared = {**prepared, 'images': []}
+        files.extend(('input_references', _upload(image, f'image_{index}')) for index, image in enumerate(prepared['images'], 1))
+        files.extend(('input_references', _upload(audio, f'audio_{index}')) for index, audio in enumerate(prepared['audios'], 1))
+        files.extend(('input_references', _upload(video, f'video_{index}')) for index, video in enumerate(prepared.get('videos', ()), 1))
+        if guide := task.get('h3Guide'):
+            if prepared.get('guides'):
+                raise mixed_h3_guide_error()
+            try:
+                (data, _, _), = references(self.store, task['projectId'], [guide['assetId']])
+                images = extract_video_frames(data, guide['frames'])
+            except ProjectError as error:
+>               raise GenerationError(GenerationFailure(category='reference', stage='prepare',
+                    message=str(error)[:500], suggestion='请检查上游视频和帧号后重试。'), error.status) from error
+E               opendirector.domain.generation.GenerationError: 本地媒体处理失败：Error splitting the argument list: Option not found 请检查上游视频和帧号后重试。 不会自动重新提交。
+
+packages/core/src/opendirector/integrations/vllm_omni.py:171: GenerationError
+=============================== warnings summary ===============================
+../.venv-od/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/.venv-od/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 50 durations =============================
+31.91s call     tests/python/creation/test_character_workshop.py::test_one_step_keyframes_share_clip_analysis_and_keep_unedited_previews[None]
+10.26s call     tests/python/creation/test_character_workshop.py::test_optional_middle_frame_uses_image_references_without_becoming_first_frame
+8.21s call     tests/python/providers/test_local_inference_transport.py::test_supervisor_cleans_api_and_workers_when_parent_control_pipe_closes[True]
+7.82s call     tests/python/creation/test_character_workshop.py::test_one_step_keyframes_share_clip_analysis_and_keep_unedited_previews[skip]
+5.07s call     tests/python/core/test_creation_api.py::test_subscription_follows_project_when_another_project_reuses_its_old_name[asyncio]
+4.76s call     tests/python/creation/test_character_workshop.py::test_one_step_keyframes_share_clip_analysis_and_keep_unedited_previews[retry]
+4.33s call     tests/python/core/test_sqlite_write_coordinator.py::test_real_session_release_returns_bilingual_409_under_lock_and_releases_on_retry
+4.12s call     tests/python/creation/test_character_workshop.py::test_prompt_drafts_languages_and_separate_clip_publication
+3.64s call     tests/python/creation/test_character_workshop.py::test_durable_direct_generation_candidates_adoption_export_and_recovery[True]
+3.07s call     tests/python/creation/test_character_workshop.py::test_length_split_uses_previous_result_tail_in_reference_mode[True-False]
+3.05s call     tests/python/creation/test_character_workshop.py::test_locked_workshop_prompt_bypasses_analysis_and_writing[None]
+3.02s call     tests/python/creation/test_character_workshop.py::test_character_reference_change_invalidates_candidates
+3.01s call     tests/python/creation/test_character_workshop.py::test_locked_workshop_prompt_bypasses_analysis_and_writing[download]
+2.98s call     tests/python/creation/test_character_workshop.py::test_length_split_uses_previous_result_tail_in_reference_mode[False-False]
+2.87s call     tests/python/creation/test_character_workshop.py::test_locked_workshop_prompt_bypasses_analysis_and_writing[connect]
+2.84s call     tests/python/core/test_creation_contracts.py::test_generated_schemas_are_current_and_distinguish_defaults
+2.79s call     tests/python/core/test_retired_entry.py::test_retired_routes_are_absent_and_startup_preserves_old_data
+2.70s call     tests/python/core/test_creation_api.py::test_subscribe_protocol_2_emits_bootstrap_hub_frames_and_deletion[asyncio-True]
+2.69s call     tests/python/core/test_creation_api.py::test_subscribe_protocol_2_emits_bootstrap_hub_frames_and_deletion[asyncio-False]
+2.66s call     tests/python/creation/test_character_workshop.py::test_analysis_groups_same_person_into_one_subject[True-True]
+2.65s call     tests/python/creation/test_pipeline.py::test_pipeline_assembles_and_reuses_other_video_segments
+2.34s call     tests/python/creation/test_character_workshop.py::test_follow_harness_uses_full_clip_and_keeps_keyframes_when_video_rewrite_fails[workshop_analysis_harness_model]
+2.26s call     tests/python/creation/test_character_workshop.py::test_length_split_uses_previous_result_tail_in_reference_mode[False-True]
+2.17s call     tests/python/creation/test_character_workshop.py::test_video_submit_failure_recovery[True-False]
+2.13s call     tests/python/creation/test_character_workshop.py::test_durable_direct_generation_candidates_adoption_export_and_recovery[False]
+2.12s call     tests/python/creation/test_character_workshop.py::test_follow_harness_uses_full_clip_and_keeps_keyframes_when_video_rewrite_fails[workshop_keyframe_prompt_write]
+2.11s call     tests/python/motion/test_bench_motion_paths.py::test_verify_project_deliverables_checks_motion_document_and_published_video
+2.03s call     tests/python/creation/test_character_workshop.py::test_ark_workshop_freezes_authorized_asset_ids
+2.03s call     tests/python/creation/test_character_workshop.py::test_analysis_and_generation_use_only_selected_interval[1-False-Qwen3.8-Max]
+2.01s call     tests/python/creation/test_character_workshop.py::test_follow_harness_uses_full_clip_and_keeps_keyframes_when_video_rewrite_fails[workshop_prompt_harness]
+1.97s call     tests/python/creation/test_character_workshop.py::test_video_submit_failure_recovery[False-True]
+1.95s call     tests/python/canvas/test_happywan_video.py::test_seventy_ordered_references_submit_and_recovery_does_not_resubmit
+1.94s call     tests/python/creation/test_character_workshop.py::test_agent_tool_runs_generation_adoption_and_timeline_return[True]
+1.92s call     tests/python/providers/test_minimax_image.py::test_self_hosted_h3_aspect_ratios_are_frozen_and_sent
+1.91s call     tests/python/core/test_creation_storage.py::test_long_history_is_validated_from_disk_only_once
+1.91s call     tests/python/ci/test_daily_benchmark.py::test_storage_bench_emits_the_fields_the_suite_tracks
+1.90s call     tests/python/creation/test_character_workshop.py::test_delete_anchor_clears_adopted_result
+1.90s call     tests/python/creation/test_character_workshop.py::test_binding_change_clears_and_rejects_stale_candidates
+1.82s call     tests/python/creation/test_character_workshop.py::test_follow_harness_uses_full_clip_and_keeps_keyframes_when_video_rewrite_fails[None]
+1.81s call     tests/python/creation/test_character_workshop.py::test_agent_tool_runs_generation_adoption_and_timeline_return[False]
+1.80s call     tests/python/providers/test_capability_acceptance.py::test_accepted_generation_keeps_original_remote_work_after_capability_change[download-paused]
+1.79s call     tests/python/creation/test_character_workshop.py::test_resume_after_prompt_writer_failure_reuses_the_analysis_and_original_rules
+1.79s call     tests/python/creation/test_character_workshop.py::test_generic_editor_save_cannot_change_workshop_state
+1.73s call     tests/python/providers/test_capability_acceptance.py::test_accepted_generation_keeps_original_remote_work_after_capability_change[remote-paused]
+1.73s call     tests/python/creation/test_creation_canvas_service.py::test_canvas_status_wait_copies_once_and_returns_on_a_commit
+1.73s call     tests/python/creation/test_character_workshop.py::test_source_change_clears_adopted_result
+1.72s call     tests/python/providers/test_capability_acceptance.py::test_accepted_generation_keeps_original_remote_work_after_capability_change[remote-unsupported]
+1.69s call     tests/python/providers/test_capability_acceptance.py::test_accepted_generation_keeps_original_remote_work_after_capability_change[cancel-unsupported]
+1.63s call     tests/python/providers/test_bigmodel_image.py::test_download_recovery_after_restart_and_model_removal_does_not_regenerate
+1.62s call     tests/python/providers/test_capability_acceptance.py::test_accepted_generation_keeps_original_remote_work_after_capability_change[cancel-paused]
+=========================== short test summary info ============================
+SKIPPED [1] tests/python/agent/test_owner_rights.py:112: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:134: requires Windows security descriptors
+SKIPPED [3] tests/python/agent/test_owner_rights.py:151: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:167: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:177: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:192: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:215: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:236: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:262: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:284: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:297: requires Windows security descriptors
+SKIPPED [2] tests/python/agent/test_owner_rights.py:314: requires Windows security descriptors
+SKIPPED [3] tests/python/agent/test_owner_rights.py:338: requires Windows security descriptors
+SKIPPED [1] tests/python/agent/test_owner_rights.py:355: requires native Windows ACL inheritance
+SKIPPED [1] tests/python/agent/test_owner_rights_lifecycle.py:59: requires native Windows ACL and oplock APIs
+SKIPPED [3] tests/python/agent/test_owner_rights_lifecycle.py:74: requires native Windows ACL and oplock APIs
+SKIPPED [4] tests/python/agent/test_owner_rights_lifecycle.py:101: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/python/agent/test_owner_rights_lifecycle.py:165: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/python/agent/test_owner_rights_lifecycle.py:197: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/python/agent/test_owner_rights_lifecycle.py:209: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/python/agent/test_owner_rights_lifecycle.py:244: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/python/agent/test_owner_rights_lifecycle.py:306: requires native Windows ACL and oplock APIs
+SKIPPED [8] tests/python/agent/test_owner_rights_lifecycle.py:346: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/python/agent/test_owner_rights_lifecycle.py:458: requires native Windows ACL and oplock APIs
+SKIPPED [12] tests/python/agent/test_owner_rights_lifecycle.py:533: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/python/agent/test_owner_rights_lifecycle.py:731: requires native Windows ACL and oplock APIs
+SKIPPED [11] tests/python/agent/test_owner_rights_lifecycle.py:776: requires native Windows ACL and oplock APIs
+SKIPPED [3] tests/python/agent/test_owner_rights_resume.py:28: requires native Windows ACL and file identity APIs
+SKIPPED [3] tests/python/agent/test_owner_rights_resume.py:58: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/python/agent/test_owner_rights_resume.py:80: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/python/agent/test_owner_rights_resume.py:102: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/python/agent/test_windows_git_control_pipe.py:47: Windows desktop control pipe
+SKIPPED [1] tests/python/agent/test_windows_powershell.py:19: Windows PowerShell test
+SKIPPED [1] tests/python/agent/test_windows_powershell.py:71: Windows PowerShell test
+SKIPPED [1] tests/python/agent/test_windows_powershell.py:90: Windows process tree test
+SKIPPED [1] tests/python/canvas/test_local_h3.py:288: could not import 'aiohttp': No module named 'aiohttp'
+SKIPPED [1] tests/python/canvas/test_local_h3_gpu.py:12: requires an installed local H3 runtime and weights
+SKIPPED [2] tests/python/creation/test_generation_recovery.py:623: opt-in large disk fixture
+SKIPPED [12] tests/python/desktop/test_execution_files.py:112: Windows file namespace
+SKIPPED [1] tests/python/desktop/test_execution_files.py:126: Windows junctions need no symlink privilege
+SKIPPED [1] tests/python/desktop/test_execution_files.py:146: Windows handle sharing
+SKIPPED [1] tests/python/desktop/test_execution_files.py:169: Windows handle sharing
+SKIPPED [1] tests/python/desktop/test_launcher.py:126: Windows console entry point
+FAILED tests/python/desktop/test_launcher.py::test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock[2]
+FAILED tests/python/desktop/test_launcher.py::test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock[15]
+FAILED tests/python/desktop/test_launcher.py::test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock[9]
+FAILED tests/python/providers/test_vllm_omni_h3.py::test_h3_guide_upload_preserves_reversed_source_frame_order
+FAILED tests/python/providers/test_vllm_omni_h3.py::test_fasth3_guided_job_uses_native_multipart_only_with_deployment_opt_in
+5 failed, 3560 passed, 100 skipped, 1 warning in 457.40s (0:07:37)
+
+== check_test_layers --verify-shard core ==
+Layer audit failed / 分层核对失败: A completed full CPU shard run is required
+
+== node scripts/check-i18n.mjs (frontend lane) ==
+i18n: 4908 keys, 0 problem(s), 169 Chinese source lines (baseline 170)
+
+== node scripts/check-browser-locale.mjs (frontend lane) ==
+browser locale: 125 page(s), 0 problem(s), 134 script(s)
+
+== node scripts/check-browser-manifest.mjs (frontend lane) ==
+Browser manifest OK: 133 entries, gate=48 extended=50 extendedFixture=13 extendedHttpFixture=3 production=22 perf=2 manual=7 helper=11
