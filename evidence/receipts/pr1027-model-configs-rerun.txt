@@ -1,0 +1,18 @@
+# receipt: pr1027 rerun of the single unrelated failure in the core shard
+worktree: /home/ubuntu/work/od-prs-1027-1029/replay/1027
+head: d19fb1c8de98d90d3504068eb49c2c5f27f432c3
+head tree: 935ae21dd0a7bfab55c0603c52d3686af576892e
+base (upstream/main): fe35a312d64417b3de53210f93e92073dce9978c
+base tree: 8a6aceae1ffe198ad40f12ad586840cb07978b85
+date: 2026-12-23T07:40:34Z
+context: tests/python/providers/test_model_configs.py::test_deleting_a_connection_during_a_save_cannot_resurrect_it failed once in the full core shard (receipt pr1027-fix-motion-inspect-slot-budget.txt); rerun below
+
+== command: pytest tests/python/providers/test_model_configs.py::test_deleting_a_connection_during_a_save_cannot_resurrect_it -q -ra ==
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/ubuntu/work/od-prs-1027-1029/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 6.32s

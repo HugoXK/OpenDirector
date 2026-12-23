@@ -1,0 +1,31 @@
+# metadata: pr1029 library blob integrity UI walkthrough
+date: 2026-12-23T07:41:07Z
+host: xuke (Linux 7.0.0-44-generic x86_64)
+base head: fe35a312d64417b3de53210f93e92073dce9978c
+base tree: 8a6aceae1ffe198ad40f12ad586840cb07978b85
+tip head: e89a0737b4949f4e845c025576836fff256ef537
+tip tree: f3a053ef95e8f4694b53034e5f646bce2381c22d
+driver script: evidence/scripts/run-library-ui-evidence.sh
+driver sha256: 5d7809639a17f7d60618009eabe9609a18093baacdfe56e8e104e36b00c21c69
+browser script: evidence/scripts/ui-library-flow.mjs
+browser script sha256: e9424533f7e9b78fa4fc6920b37e13572e771345bbdc9861a63bb926c5288cd9
+asset: evidence/pr1029-ui/od-ui-asset.png (480x320 PNG, 1287 bytes)
+capture: Chromium headless shell 1248 via Playwright, viewport 1500x1000; detail crops (320,60)-(1195,400) = 875x340
+servers: tests/browser/creation_server.py --port 18118 (base) / 18119 (tip), Vite 15188 / 15189
+logs: base-ui-flow.log, tip-ui-flow.log
+files:
+b91c6823fcab7c51e6c942b20a416c27f2798d21f98391c7083a85b28f2e5ab5  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/base-1-healthy-crop.png
+b49de1118dd3d35b7c03d02ed3ebc3335ba44f53c2967f7d14c7cb87d91badee  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/base-1-healthy.png
+4ae58e85e400bb0d69f4ed46c8e067ec85caa41239a31bd3e965b3a974bd2d31  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/base-2-damaged-crop.png
+5d760a8f1ea4181746432e2bc3161ac330084162439ed44c960aac3b82f7cfb3  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/base-2-damaged.png
+9a70efee6862280df61844f3293426d9465322cefc9437f4e6b7042d89f5001a  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/base-3-after-reupload-crop.png
+30ea90557c1741b554341dc83a512e9381ec2f8e8813f86dfe2106f63edeaff3  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/base-3-after-reupload.png
+0cc6251603d2619bedb8dae94971a300ad3926c14970e06a0fcfbda498b44707  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/od-ui-asset.png
+b91c6823fcab7c51e6c942b20a416c27f2798d21f98391c7083a85b28f2e5ab5  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/tip-1-healthy-crop.png
+2877b548e65f7663e36865108fa62a78f047d134a38e0056048cc54acd5e4a6f  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/tip-1-healthy.png
+36a720ca18904f3b808a2c74357615a2ed0c381472341a67f72ff9f320454e29  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/tip-2-damaged-crop.png
+7bab14413afd6a92238dfbaa71bdabeb9be6b9a5a017b72202837e56874092ab  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/tip-2-damaged.png
+13958d84d648aadde8b9bee72ab8a9ea0a32cb657e9128ca31be035475288558  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/tip-3-after-reupload-crop.png
+b499d0011b522be2272d0ab18750e96103e55359eb93242d7b357a5ad8f5906d  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/tip-3-after-reupload.png
+eaa809e1fe0c3d0b6097325b7a648f4d0e75ccb18034ba88af525fb1263b10de  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/base-ui-flow.log
+338e286a4cafa1fdb6c15fe82fe792c488f0d52de1646f0a8b7776b756226d8e  /home/ubuntu/work/od-prs-1027-1029/evidence-work/pr1029-ui/tip-ui-flow.log

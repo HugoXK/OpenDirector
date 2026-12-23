@@ -62,6 +62,13 @@ final = wait(job["jobId"])
 print("final:", json.dumps(final, ensure_ascii=False), "elapsed", round(time.monotonic() - begin, 2), "s")
 video = client.get(f"/api/creation/motion/render-jobs/{job['jobId']}/video")
 print("video:", video.status_code, len(video.content), "bytes")
+import hashlib, os
+out_path = os.environ.get("EXPORT_VIDEO_PATH")
+if out_path:
+    path = Path(out_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(video.content)
+    print("video saved:", path, len(video.content), "bytes sha256", hashlib.sha256(video.content).hexdigest())
 
 cancel_done = client.delete(f"/api/creation/motion/render-jobs/{job['jobId']}")
 print("cancel a finished job:", cancel_done.status_code, cancel_done.json())

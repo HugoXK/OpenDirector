@@ -1,19 +1,17 @@
 # pr1029-fix-library-blob-integrity: the same walkthrough against the base versions of the touched files
-base: 5e5c5d2c46a623a475487cd6d70d7dae5960a988
+base (upstream/main): fe35a312d64417b3de53210f93e92073dce9978c
 files: packages/core/src/opendirector/infrastructure/library_store.py apps/api/src/opendirector_api/localization.py
-/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/.venv-od/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+date: 2026-12-23T07:34:55Z
+/home/ubuntu/work/od-prs-1027-1029/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
   from starlette.testclient import TestClient as TestClient  # noqa
-upload #1: {"id": "a3a0cf12-cb5d-4616-8df6-108f1d9ced24", "kind": "asset", "state": "active", "name": "first.png", "revision": 1, "createdAt": "2026-12-18T13:17:24Z", "trashedAt": null, "blob": "c29607411741ccfc6005c79d191274fd5759a52b01bf3d49afd9ba8379144f6e", "subject": null, "mediaKind": "image", "metadata": {"mimeType": "image/png", "size": 446, "width": null, "height": null, "durationSeconds": null}, "preview": null, "origin": {"type": "upload", "projectId": null, "nodeId": null, "assetId": null}}
-blob on disk: c29607411741ccfc6005c79d191274fd5759a52b01bf3d49afd9ba8379144f6e 446 bytes sha256 c29607411741ccfc6005c79d191274fd5759a52b01bf3d49afd9ba8379144f6e
-damaged blob: 223 bytes sha256 db7a3c895989e3dd599776b40f8658036a9f2a2cba6f54b138ef81253de5c67a
-Traceback (most recent call last):
-  File "/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/receipts/walkthrough-library.py", line 54, in <module>
-    json.dumps(response.json(), ensure_ascii=False))
-               ^^^^^^^^^^^^^^^
-  File "/private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/.venv-od/lib/python3.12/site-packages/httpx/_models.py", line 832, in json
-    return jsonlib.loads(self.content, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/xuke/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/__init__.py", line 341, in loads
-    s = s.decode(detect_encoding(s), 'surrogatepass')
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-UnicodeDecodeError: 'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte
+upload #1: {"id": "56dd6ed6-c776-4eb6-8ba6-7b3eedb0765e", "kind": "asset", "state": "active", "name": "first.png", "revision": 1, "createdAt": "2026-12-23T07:34:58Z", "trashedAt": null, "blob": "edd572beb6887e6cbd53cf3076a241fa0e04f1d9d0a3322dfff105e144eadc1b", "subject": null, "mediaKind": "image", "metadata": {"mimeType": "image/png", "size": 446, "width": null, "height": null, "durationSeconds": null}, "preview": null, "origin": {"type": "upload", "projectId": null, "nodeId": null, "assetId": null}}
+blob on disk: edd572beb6887e6cbd53cf3076a241fa0e04f1d9d0a3322dfff105e144eadc1b 446 bytes sha256 edd572beb6887e6cbd53cf3076a241fa0e04f1d9d0a3322dfff105e144eadc1b
+damaged blob: 223 bytes sha256 7478b6a9ff1ff334a4142d16888cef49aa9d1cdcfafe348100d203fc2e05dd45
+read the damaged item (zh-CN): 200 <non-JSON 223 bytes content-type=image/png sha256=7478b6a9ff1ff334a4142d16888cef49aa9d1cdcfafe348100d203fc2e05dd45>
+read the damaged item (en-US): 200 <non-JSON 223 bytes content-type=image/png sha256=7478b6a9ff1ff334a4142d16888cef49aa9d1cdcfafe348100d203fc2e05dd45>
+upload #2 (same bytes): {"id": "8761a850-b2e4-472f-be67-6c75b5bb098b", "kind": "asset", "state": "active", "name": "second.png", "revision": 1, "createdAt": "2026-12-23T07:34:58Z", "trashedAt": null, "blob": "edd572beb6887e6cbd53cf3076a241fa0e04f1d9d0a3322dfff105e144eadc1b", "subject": null, "mediaKind": "image", "metadata": {"mimeType": "image/png", "size": 446, "width": null, "height": null, "durationSeconds": null}, "preview": null, "origin": {"type": "upload", "projectId": null, "nodeId": null, "assetId": null}}
+blob files: ['edd572beb6887e6cbd53cf3076a241fa0e04f1d9d0a3322dfff105e144eadc1b']
+blob sha256 after the re-upload: 7478b6a9ff1ff334a4142d16888cef49aa9d1cdcfafe348100d203fc2e05dd45
+expected sha256: edd572beb6887e6cbd53cf3076a241fa0e04f1d9d0a3322dfff105e144eadc1b
+read item 56dd6ed6-c776-4eb6-8ba6-7b3eedb0765e: 200 223 bytes identical to the uploaded file: False
+read item 8761a850-b2e4-472f-be67-6c75b5bb098b: 200 223 bytes identical to the uploaded file: False

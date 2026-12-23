@@ -50,8 +50,13 @@ print("damaged blob:", blob.stat().st_size, "bytes",
 for language in ("zh-CN", "en-US"):
     response = client.get(f"/api/library/items/{first['id']}/content",
                           headers={**HEADERS, "Accept-Language": language})
-    print(f"read the damaged item ({language}):", response.status_code,
-          json.dumps(response.json(), ensure_ascii=False))
+    if response.headers.get("content-type", "").startswith("application/json"):
+        body = json.dumps(response.json(), ensure_ascii=False)
+    else:
+        body = (f"<non-JSON {len(response.content)} bytes "
+                f"content-type={response.headers.get('content-type')} "
+                f"sha256={hashlib.sha256(response.content).hexdigest()}>")
+    print(f"read the damaged item ({language}):", response.status_code, body)
 
 second = upload(client, payload, "second.png").json()
 print("upload #2 (same bytes):", json.dumps(second, ensure_ascii=False))

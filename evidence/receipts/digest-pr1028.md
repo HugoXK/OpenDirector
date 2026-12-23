@@ -1,139 +1,164 @@
-<details>
-<summary>Receipt excerpt for this head (verbatim; <code>N:</code> is the line number in the full artifact)</summary>
+# pr1028 receipt digest
 
-head `df19e3d7e136c35690ce08e4643ccf822bf1153a` · base `5e5c5d2c46a623a475487cd6d70d7dae5960a988` · captured 2026-12-18T10:29:37Z
+head `6fbff2608d11076dfd415a943882947f93ed9fbd` · tree `96ca0336b891ab1f130d1e3cd022e83c6bf72120` · base `fe35a312d64417b3de53210f93e92073dce9978c` · captured 2026-12-23T07:31:28Z (receipt timestamp)
 
-**targeted: tests/python/motion/test_motion_render_job_state.py** (line 14)
-
-```
-38: ========================= 8 passed, 1 warning in 0.49s =========================
-```
-
-**real walkthrough on this head** (line 40)
+**targeted: tests/python/motion/test_motion_render_job_state.py**
 
 ```
-43: chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
-44: ffmpeg: /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/.venv-od/lib/python3.12/site-packages/imageio_ffmpeg/binaries/ffmpeg-macos-aarch64-v9.0
-45: start: 200 4aa67a43dbe44ed39ef95978f921b1b5 running
-46: final: {"jobId": "4aa67a43dbe44ed39ef95978f921b1b5", "status": "done", "frame": 30, "totalFrames": 30, "percent": 100, "progress": 1.0, "error": null, "errorCode": null} elapsed 3.71 s
-47: video: 200 2707 bytes
-48: cancel a finished job: 200 {'ok': True, 'status': 'done'}
-49: still: done video: 200 internal cancelled flag: False
-50: running before cancel: running
-51: cancel a running job: 200 {'ok': True, 'status': 'cancelled'}
-52: after: cancelled
-53: cancel an unknown job: 404 {'detail': '未找到对应的动效导出任务。', 'code': 'motion_render_not_found'}
+16: == targeted: tests/python/motion/test_motion_render_job_state.py ==
+17: ============================= test session starts ==============================
+18: platform linux -- Python 3.12.16, pytest-9.1.1, pluggy-1.7.0 -- /home/ubuntu/work/od-prs-1027-1029/venv/bin/python
+19: cachedir: .pytest_cache
+20: rootdir: /home/ubuntu/work/od-prs-1027-1029/replay/1028
+21: configfile: pyproject.toml
+22: plugins: anyio-4.15.1, xdist-3.9.0
+23: collecting ... collected 8 items
+24: 
+25: tests/python/motion/test_motion_render_job_state.py::test_worker_failure_always_reaches_a_terminal_state PASSED [ 12%]
+26: tests/python/motion/test_motion_render_job_state.py::test_thread_start_failure_leaves_no_job_behind PASSED [ 25%]
+27: tests/python/motion/test_motion_render_job_state.py::test_cancel_keeps_a_finished_job_finished[done] PASSED [ 37%]
+28: tests/python/motion/test_motion_render_job_state.py::test_cancel_keeps_a_finished_job_finished[failed] PASSED [ 50%]
+29: tests/python/motion/test_motion_render_job_state.py::test_cancel_keeps_a_finished_job_finished[cancelled] PASSED [ 62%]
+30: tests/python/motion/test_motion_render_job_state.py::test_cancel_of_an_unknown_job_reports_not_found PASSED [ 75%]
+31: tests/python/motion/test_motion_render_job_state.py::test_cancel_route_answers_404_for_an_unknown_job PASSED [ 87%]
+32: tests/python/motion/test_motion_render_job_state.py::test_cancel_route_reports_the_state_it_kept PASSED [100%]
+33: 
+34: =============================== warnings summary ===============================
+35: tests/python/motion/test_motion_render_job_state.py::test_cancel_route_answers_404_for_an_unknown_job
+36:   /home/ubuntu/work/od-prs-1027-1029/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+37:     from starlette.testclient import TestClient as TestClient  # noqa
+38: 
+39: -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+40: ========================= 8 passed, 1 warning in 1.61s =========================
 ```
 
-**lint-imports (CI core shard)** (line 55)
+**real Chrome/FFmpeg/HTTP walkthrough on this head**
 
 ```
-79: Contracts: 4 kept, 0 broken.
+42: == real walkthrough on this head ==
+43: /home/ubuntu/work/od-prs-1027-1029/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+44:   from starlette.testclient import TestClient as TestClient  # noqa
+45: chrome: /home/ubuntu/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell
+46: ffmpeg: /usr/bin/ffmpeg
+47: start: 200 0b6a4292040348a8943cfeb5a6eb37de running
+48: final: {"jobId": "0b6a4292040348a8943cfeb5a6eb37de", "status": "done", "frame": 30, "totalFrames": 30, "percent": 100, "progress": 1.0, "error": null, "errorCode": null} elapsed 2.06 s
+49: video: 200 2810 bytes
+50: video saved: /home/ubuntu/work/od-prs-1027-1029/evidence-work/receipts/pr1028-export.mp4 2810 bytes sha256 e3d89f2cb1ba9dd2585842c69a871e19542ad7d500f43b1ed4122f988a3ccb5e
+51: cancel a finished job: 200 {'ok': True, 'status': 'done'}
+52: still: done video: 200 internal cancelled flag: False
+53: running before cancel: running
+54: cancel a running job: 200 {'ok': True, 'status': 'cancelled'}
+55: after: cancelled
+56: cancel an unknown job: 404 {'detail': '未找到对应的动效导出任务。', 'code': 'motion_render_not_found'}
 ```
 
-**python scripts/generate_contracts.py --check (CI core shard)** (line 81)
+**same walkthrough against the base versions of the touched files**
 
 ```
-82: Creation contracts verified
+1: # pr1028-fix-motion-render-job-terminal-state: the same walkthrough against the base versions of the touched files
+2: base (upstream/main): fe35a312d64417b3de53210f93e92073dce9978c
+3: files: packages/core/src/opendirector/application/motion/motion_web_render.py apps/api/src/opendirector_api/motion.py
+4: date: 2026-12-23T07:31:40Z
+8: ffmpeg: /usr/bin/ffmpeg
+9: start: 200 6a3eedeedcf5476eb355e0b647332394 running
+10: final: {"jobId": "6a3eedeedcf5476eb355e0b647332394", "status": "done", "frame": 30, "totalFrames": 30, "percent": 100, "progress": 1.0, "error": null, "errorCode": null} elapsed 1.85 s
+11: video: 200 2810 bytes
+12: video saved: /home/ubuntu/work/od-prs-1027-1029/evidence-work/receipts/pr1028-export-before.mp4 2810 bytes sha256 e3d89f2cb1ba9dd2585842c69a871e19542ad7d500f43b1ed4122f988a3ccb5e
+13: cancel a finished job: 200 {'ok': True}
+14: still: cancelled video: 409 internal cancelled flag: True
+15: running before cancel: running
+16: cancel a running job: 200 {'ok': True}
+17: after: cancelled
+18: cancel an unknown job: 200 {'ok': True}
 ```
 
-**layer audit: pytest tests --collect-only -q -m cpu + check_test_layers --check-shards** (line 84)
+**exported MP4 validation**
 
 ```
-110: {"tests": 6165, "layers": {"ready": 6008, "merge": 135, "nightly": 22}, "unmarked": 5633, "capabilities": 19, "representative_cases": 158, "representative_outcomes": {"not_run": 158}, "browser_gate": 1, "shards": {"core": 146, "agent-cli": 38, "media": 38}}
+1: # receipt: pr1028 exported MP4 validation
+2: head: 6fbff2608d11076dfd415a943882947f93ed9fbd
+3: head tree: 96ca0336b891ab1f130d1e3cd022e83c6bf72120
+4: date: 2026-12-23T07:42:54Z
+5: file: pr1028-export.mp4
+6: 
+7: == sha256sum ==
+8: e3d89f2cb1ba9dd2585842c69a871e19542ad7d500f43b1ed4122f988a3ccb5e  pr1028-export.mp4
+9: 
+10: == ffprobe -count_frames ==
+11: codec_name=h264
+12: profile=High
+13: width=640
+14: height=360
+15: pix_fmt=yuv420p
+16: r_frame_rate=30/1
+17: nb_frames=30
+18: nb_read_frames=30
+19: format_name=mov,mp4,m4a,3gp,3g2,mj2
+20: duration=1.000000
+21: size=2810
+22: 
+23: == ffmpeg full decode ==
+24: decode_exit=0
+25: 
+26: == poster extraction ==
+27: poster_exit=0
 ```
 
-**core shard: pytest -q -ra -m cpu --durations=50 (CI file list)** (line 112)
+**ffprobe JSON (pr1028-export-probe.txt)**
 
 ```
-113: shard files: 146
-658: FAILED tests/python/desktop/test_installation.py::test_packaged_web_and_motion_render_routes_serve_upstream_threejs_license
-659: FAILED tests/python/desktop/test_launcher.py::test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock[2]
-660: FAILED tests/python/desktop/test_launcher.py::test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock[15]
-661: FAILED tests/python/desktop/test_launcher.py::test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock[9]
-662: FAILED tests/python/providers/test_vllm_omni_h3.py::test_h3_guide_upload_preserves_reversed_source_frame_order
-663: FAILED tests/python/providers/test_vllm_omni_h3.py::test_fasth3_guided_job_uses_native_multipart_only_with_deployment_opt_in
-664: 6 failed, 3567 passed, 100 skipped, 1 warning in 470.70s (0:07:50)
+9:         {
+10:             "index": 0,
+11:             "codec_name": "h264",
+12:             "profile": "High",
+13:             "codec_type": "video",
+14:             "width": 640,
+15:             "height": 360,
+16:             "pix_fmt": "yuv420p",
+17:             "r_frame_rate": "30/1",
+18:             "avg_frame_rate": "30/1",
+19:             "nb_frames": "30"
+20:         }
+21:     ],
+22:     "format": {
+23:         "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+24:         "duration": "1.000000",
+25:         "size": "2810",
+26:         "bit_rate": "22480"
+27:     }
 ```
 
-**check_test_layers --verify-shard core** (line 666)
+**lint-imports**
 
 ```
-667: Layer audit failed / 分层核对失败: A completed full CPU shard run is required
+82: Contracts: 4 kept, 0 broken.
 ```
 
-**node scripts/check-i18n.mjs (frontend lane)** (line 669)
+**python scripts/generate_contracts.py --check**
 
 ```
-670: i18n: 4908 keys, 0 problem(s), 169 Chinese source lines (baseline 170)
+85: Creation contracts verified
 ```
 
-**node scripts/check-browser-locale.mjs (frontend lane)** (line 672)
+**layer audit**
 
 ```
-673: browser locale: 125 page(s), 0 problem(s), 134 script(s)
+112: 3636 tests collected in 4.95s
+113: {"tests": 3636, "layers": {"ready": 3469, "merge": 145, "nightly": 22}, "unmarked": 3345, "capabilities": 19, "representative_cases": 158, "representative_outcomes": {"not_run": 158}, "browser_gate": 1, "shards": {"core": 30, "creation": 22, "agent-decisions": 19, "agent-cli": 28, "agent-core": 28, "media": 27}}
 ```
 
-**node scripts/check-browser-manifest.mjs (frontend lane)** (line 675)
+**core shard and verify-shard**
 
 ```
-676: Browser manifest OK: 133 entries, gate=48 extended=50 extendedFixture=13 extendedHttpFixture=3 production=22 perf=2 manual=7 helper=11
+116: shard files: 30
+213: 725 passed, 41 skipped, 4 warnings in 151.49s (0:02:31)
+216: {"representative_cases": 16}
 ```
 
-**base revision, same core shard command**
-
-base `5e5c5d2c46a623a475487cd6d70d7dae5960a988` — core shard, same command, same host
+**frontend lane**
 
 ```
-72: shard files: 145
-596: FAILED tests/python/desktop/test_launcher.py::test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock[2]
-597: FAILED tests/python/desktop/test_launcher.py::test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock[15]
-598: FAILED tests/python/desktop/test_launcher.py::test_cli_exit_and_abrupt_parent_death_release_api_port_and_runtime_lock[9]
-599: FAILED tests/python/providers/test_vllm_omni_h3.py::test_h3_guide_upload_preserves_reversed_source_frame_order
-600: FAILED tests/python/providers/test_vllm_omni_h3.py::test_fasth3_guided_job_uses_native_multipart_only_with_deployment_opt_in
-601: 5 failed, 3560 passed, 100 skipped, 1 warning in 457.40s (0:07:37)
+219: i18n: 5092 keys, 0 problem(s), 169 Chinese source lines (baseline 170)
+222: browser locale: 146 page(s), 0 problem(s), 96 script(s)
+225: Browser manifest OK: 136 entries, gate=51 extended=50 extendedFixture=13 extendedHttpFixture=3 production=22 perf=2 manual=7 helper=11
 ```
-
-**static gate** (`python -m pre_commit run --from-ref 5e5c5d2c --to-ref HEAD`)
-
-```
-# receipt: pre-commit static gate (pr1028)
-worktree: /private/var/folders/vh/vy1h_x1105q5pl_wdj84g_140000gn/T/opencode/od-wt-pc1028
-head: df19e3d7e136c35690ce08e4643ccf822bf1153a
-from-ref: 5e5c5d2c46a623a475487cd6d70d7dae5960a988
-date: 2026-12-18T10:35:27Z
-pre-commit: pre-commit 4.7.0
-changed files:
-  apps/api/src/opendirector_api/motion.py
-  packages/core/src/opendirector/application/motion/motion_web_render.py
-  tests/python/motion/test_motion_render_job_state.py
-== python -m pre_commit run --from-ref 5e5c5d2c46a623a475487cd6d70d7dae5960a988 --to-ref HEAD (attempt 1, GOPROXY=https://proxy.golang.org,direct) ==
-check yaml...........................................(no files to check)Skipped
-check json...........................................(no files to check)Skipped
-check toml...........................................(no files to check)Skipped
-check python ast.........................................................Passed
-check for merge conflicts................................................Passed
-debug statements (python)................................................Passed
-fix end of files.........................................................Passed
-mixed line ending........................................................Passed
-trim trailing whitespace.................................................Passed
-Lint GitHub Actions workflow files...................(no files to check)Skipped
-exit: 0
-== SKIP=actionlint python -m pre_commit run --from-ref 5e5c5d2c46a623a475487cd6d70d7dae5960a988 --to-ref HEAD --verbose ==
-actionlint only matches ^\.github/workflows/.*\.ya?ml$; the changed files above contain none.
-check yaml...........................................(no files to check)Skipped
-check json...........................................(no files to check)Skipped
-check toml...........................................(no files to check)Skipped
-check python ast.........................................................Passed
-check for merge conflicts................................................Passed
-debug statements (python)................................................Passed
-fix end of files.........................................................Passed
-mixed line ending........................................................Passed
-trim trailing whitespace.................................................Passed
-Lint GitHub Actions workflow files......................................Skipped
-exit: 0
-== git status --short after the runs ==
-(33 line(s) of tool output omitted; they are in the full artifact)
-```
-
-</details>

@@ -1,0 +1,25 @@
+# receipt: pr1027 CLI user-visible busy/recovery walkthrough
+head: d19fb1c8de98d90d3504068eb49c2c5f27f432c3
+head tree: 935ae21dd0a7bfab55c0603c52d3686af576892e
+base (upstream/main): fe35a312d64417b3de53210f93e92073dce9978c
+base tree: 8a6aceae1ffe198ad40f12ad586840cb07978b85
+server host: xuke
+date: 2026-12-23T07:41:44Z
+python: Python 3.12.16
+node: v22.22.1
+display/locale: CLI stdout, OPENDIRECTOR_LANGUAGE=zh-CN
+project: e7f146ee-9cbf-425d-beee-4a9f612cf0e8
+editor: 8db66349-4385-5a48-b2fe-451976b55992 (motion save-files --create, rc=0; command status 200)
+
+== hold all 3 Chrome render slots for 25s (real running exports fixture) ==
+POST /api/demo/hold-slots?seconds=25 -> {"held":3,"seconds":25.0}
+
+== user runs: opendirector motion inspect --editor-id 8db66349-4385-5a48-b2fe-451976b55992 --count 2 ==
+exit=1 elapsed=11311ms
+{"ok":false,"errorCode":"motion_inspect_busy","error":"动效帧检查未能在排队期限内拿到浏览器，请等导出结束后重试。","inputHash":"8f202eaacdf3bd4c"}
+
+== wait for the slot hold to release, then rerun the same CLI ==
+waiting 14.839s for held slots to release
+== user runs: opendirector motion inspect --editor-id 8db66349-4385-5a48-b2fe-451976b55992 --count 3 ==
+exit=0 elapsed=2408ms
+{"ok":true,"mode":"overview","inputHash":"8f202eaacdf3bd4c","width":640,"height":360,"fps":30,"duration":1.0,"frames":[{"time":0.25,"frame":8,"runtimeErrors":[],"mediaWarnings":[],"activeClips":[{"id":"t1","status":"ok","box":{"x":0,"y":21.4,"w":640,"h":38,"right":640,"bottom":59.4},"visibleRatio":1,"opacity":0.857,"clippedOut":false,"collapsed":false}]},{"time":0.55,"frame":17,"runtimeErrors":[],"mediaWarnings":[],"activeClips":[{"id":"t1","status":"ok","box":{"x":0,"y":21.4,"w":640,"h":38,"right":640,"bottom":59.4},"visibleRatio":1,"opacity":0.999,"clippedOut":false,"collapsed":false}]},{"time":0.85,"frame":26,"runtimeErrors":[],"mediaWarnings":[],"activeClips":[{"id":"t1","status":"ok","box":{"x":0,"y":21.4,"w":640,"h":38,"right":640,"bottom":59.4},"visibleRatio":1,"opacity":1,"clippedOut":false,"collapsed":false}]}],"motionSummary":{"frameCount":3,"spanSeconds":0.6,"isStaticAcrossRange":false,"movingEntityCount":1,"entities":[{"id":"t1","pathPx":0.0,"netPx":0.0,"maxStepPx":0.0,"maxSizeDeltaPx":0.0,"opacitySpan":0.143,"reversals":0}]},"legibility":{"referencePhoneWidth":360,"floorStageFontPx":9.4,"minStageFontPx":32.0,"minEffectiveFontPxAt360":18.0,"minShortSidePct":8.89,"belowFloorCount":0,"belowFloorTexts":[],"textOverflowCount":0,"overflowingClips":[],"safeZoneBleedCount":1,"safeZoneBleedClips":[{"clipId":"t1","text":"Hi","frames":3,"times":[0.25,0.55,0.85],"selector":"#stage > h1:nth-child(1)","box":{"x":0,"y":21.4,"w":640,"h":38,"right":640,"bottom":59.4},"stageFontPx":32.0}],"textOverlapPairs":[]}}
